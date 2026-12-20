@@ -66,6 +66,15 @@ const ACCENT_PALETTES = {
   '#2c4251': { dark: '#1e2e39', soft: '#e6eef2' },
 };
 
+const CATEGORY_LABELS_EN = {
+  all: 'Discover all',
+  outils: 'Tools & Productivity',
+  jeux: 'Games & Learning',
+  audio: 'Books & Audio',
+  territoire: 'Housing & Territory',
+  sante: 'Health & Nutrition',
+};
+
 const I18N = {
   fr: {
     create_store: 'Créer mon store',
@@ -73,10 +82,53 @@ const I18N = {
     tech_suffix: ' & IA',
     edit: 'Modifier',
     back_to_cosmics: 'Revenir à Cosmics Store',
+    categories: 'Catégories',
+    needs_uses: 'Envies & Usages',
+    facet_forkable: '✨ Personnalisable',
+    facet_mobile: '📱 Agréable sur mobile',
+    facet_free: '☁ Publiable gratuitement',
+    facet_offline: '⚡ Utilisable hors-ligne',
+    hosting_harness: 'Hébergement & Harnais',
+    facet_shared: 'Espace mutualisé',
+    facet_light: 'Empreinte < 150 Ko',
     federated_stores: 'Stores fédérés',
+    submit_store_short: '+ Référencer mon store ↗',
+    btn_harness: 'Harnais frugal (mesures)',
+    btn_mcp: 'Connecter à un LLM (MCP)',
+    icdt_eyebrow: 'MOI AUSSI JE PEUX LE FAIRE',
+    sidebar_card_title: 'Créez votre propre App Store gratuit',
+    sidebar_card_desc: 'Choisissez vos apps préférées, ajoutez les vôtres et prévisualisez votre vitrine en 3 minutes — sans coder.',
+    launch_builder: 'Lancer le créateur',
+    featured_badge: 'À la une',
+    stat_ready: 'Webapps prêtes à essayer',
+    stat_forkable: 'Libres & personnalisables',
+    stat_free: 'Publiables gratuitement',
+    stat_no_account: 'Sans compte, ni publicité',
+    stat_median: 'Poids médian mesuré',
+    dock_title: '📌 Mon dock d’apps',
+    dock_hint: 'Lancez vos favorites en 1 clic · Glissez une icône pour réorganiser',
+    dock_clear: 'Vider',
     catalog_eyebrow: 'CATALOGUE',
     catalog_title: 'Applications & Webapps',
     show_all: 'Tout afficher',
+    col_atelier: '🎓 Animer un atelier / une classe',
+    col_quotidien: '🛡 Quotidien libre & sans pub',
+    col_lecture: '📚 Lire, écouter & explorer',
+    empty_title: 'Aucune application ne correspond à ces critères',
+    empty_desc: "Essayez d'élargir votre recherche ou de retirer un filtre.",
+    empty_btn: 'Afficher tout le store',
+    eco1_eyebrow: '01 · UTILISER',
+    eco1_title: 'Gratuit, sans compte, sur PC & Mobile',
+    eco1_desc: 'Ouvrez un outil directement dans votre navigateur : vos fichiers et vos données restent sur votre appareil, sans inscription ni publicité.',
+    eco1_cta: 'Parcourir les apps ↑',
+    eco2_eyebrow: '02 · PERSONNALISER',
+    eco2_title: '« Moi aussi je peux le faire »',
+    eco2_desc: 'Chaque application libre propose des idées concrètes pour en créer votre propre variante — pour votre classe, votre association ou votre quotidien.',
+    eco2_cta: 'Créer mon propre store →',
+    eco3_eyebrow: '03 · ALLER PLUS LOIN',
+    eco3_title: 'Atelier Développeurs, Hébergement & IA',
+    eco3_desc: 'Envie d’explorer la compatibilité (GitHub Pages, mutualisé, VPS), les mesures de sobriété, les stores fédérés ou la connexion MCP ?',
+    eco3_cta: 'Activer le Mode Tech & IA →',
     search_placeholder: 'Rechercher un outil, un jeu, un usage…',
     subtitle_default: 'Webapps gratuites, libres & personnalisables',
     hero_try: 'Essayer gratuitement ↗',
@@ -92,10 +144,53 @@ const I18N = {
     tech_suffix: ' & AI',
     edit: 'Edit',
     back_to_cosmics: 'Back to Cosmics Store',
+    categories: 'Categories',
+    needs_uses: 'Needs & Uses',
+    facet_forkable: '✨ Customizable',
+    facet_mobile: '📱 Mobile-friendly',
+    facet_free: '☁ Free hosting ready',
+    facet_offline: '⚡ Works offline',
+    hosting_harness: 'Hosting & Harness',
+    facet_shared: 'Shared hosting',
+    facet_light: 'Footprint < 150 KB',
     federated_stores: 'Federated stores',
+    submit_store_short: '+ List my store ↗',
+    btn_harness: 'Frugal harness (metrics)',
+    btn_mcp: 'Connect an LLM (MCP)',
+    icdt_eyebrow: 'I CAN BUILD THIS TOO',
+    sidebar_card_title: 'Build your own free App Store',
+    sidebar_card_desc: 'Pick your favorite apps, add your own links and preview your storefront in 3 minutes — no coding required.',
+    launch_builder: 'Open store builder',
+    featured_badge: 'Featured',
+    stat_ready: 'Ready-to-try webapps',
+    stat_forkable: 'Open & customizable',
+    stat_free: 'Free static hosting',
+    stat_no_account: 'No account, no ads',
+    stat_median: 'Measured median weight',
+    dock_title: '📌 My pinned apps',
+    dock_hint: 'Launch favorites in 1 click · Drag icons to reorder',
+    dock_clear: 'Clear',
     catalog_eyebrow: 'CATALOG',
     catalog_title: 'Apps & Webapps',
     show_all: 'Show all',
+    col_atelier: '🎓 Run a workshop / class',
+    col_quotidien: '🛡 Ad-free daily tools',
+    col_lecture: '📚 Read, listen & explore',
+    empty_title: 'No app matches these filters',
+    empty_desc: 'Try broadening your search or clearing a filter.',
+    empty_btn: 'Show full store',
+    eco1_eyebrow: '01 · USE',
+    eco1_title: 'Free, no account, on PC & Mobile',
+    eco1_desc: 'Open any tool straight in your browser: your files and data stay on your device, with zero sign-up or ads.',
+    eco1_cta: 'Browse apps ↑',
+    eco2_eyebrow: '02 · REMIX',
+    eco2_title: '“I can build this too”',
+    eco2_desc: 'Every open-source app includes concrete remix ideas to adapt it for your classroom, community or daily workflow.',
+    eco2_cta: 'Create my own store →',
+    eco3_eyebrow: '03 · GO DEEPER',
+    eco3_title: 'Developers, Hosting & AI Workshop',
+    eco3_desc: 'Want to inspect hosting compatibility (GitHub Pages, shared PHP, VPS), frugal metrics, federated stores or MCP?',
+    eco3_cta: 'Enable Tech & AI Mode →',
     search_placeholder: 'Search a tool, game, or use case…',
     subtitle_default: 'Free, open-source & customizable webapps',
     hero_try: 'Try for free ↗',
@@ -696,11 +791,12 @@ function renderCategories() {
   for (const cat of categories) {
     const count =
       cat.id === 'all' ? apps.length : apps.filter((a) => a.category === cat.id).length;
+    const catLabel = state.lang === 'en' ? CATEGORY_LABELS_EN[cat.id] || cat.label : cat.label;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cat-btn';
     btn.setAttribute('aria-pressed', String(state.category === cat.id));
-    btn.innerHTML = `<span>${escapeHtml(cat.icon || '•')} ${escapeHtml(cat.label)}</span><span class="cat-count">${count}</span>`;
+    btn.innerHTML = `<span>${escapeHtml(cat.icon || '•')} ${escapeHtml(catLabel)}</span><span class="cat-count">${count}</span>`;
     btn.addEventListener('click', () => {
       state.category = cat.id;
       renderCategories();
@@ -808,10 +904,10 @@ function renderStats() {
 
   if (state.techMode) {
     document.getElementById('stat-fourth-val').textContent = `${median} Ko`;
-    document.getElementById('stat-fourth-label').textContent = 'Poids médian mesuré';
+    document.getElementById('stat-fourth-label').textContent = t('stat_median');
   } else {
     document.getElementById('stat-fourth-val').textContent = '0 €';
-    document.getElementById('stat-fourth-label').textContent = 'Sans compte, ni publicité';
+    document.getElementById('stat-fourth-label').textContent = t('stat_no_account');
   }
 }
 
@@ -1045,6 +1141,17 @@ function openAppModal(app, focusRemix = false) {
     .map((t) => `<span class="pill">${escapeHtml(t)}</span>`)
     .join('');
 
+  // On-demand GitHub Freshness button
+  const ghBtn = document.getElementById('modal-github-freshness-btn');
+  const ghRes = document.getElementById('modal-github-freshness-result');
+  const ghMatch = (app.repoUrl || '').match(/^https?:\/\/github\.com\/([^/]+)\/([^/#?]+)/i);
+  if (ghBtn && ghRes) {
+    ghBtn.hidden = !ghMatch;
+    ghRes.hidden = true;
+    ghRes.textContent = '';
+    ghBtn.dataset.ghRepo = ghMatch ? `${ghMatch[1]}/${ghMatch[2].replace(/\.git$/, '')}` : '';
+  }
+
   modal.showModal();
   if (focusRemix) {
     setTimeout(() => document.getElementById('modal-remix-section')?.scrollIntoView({ behavior: 'smooth' }), 60);
@@ -1209,10 +1316,11 @@ function buildCustomStoreJson({ portableAssets = false } = {}) {
 function appIconMarkup(app) {
   const bg = safeColor(app.iconBg, '#e4f2eb');
   const fg = safeColor(app.accent, '#247958');
+  const glyph = escapeHtml(app.iconGlyph || app.name.slice(0, 2).toUpperCase());
   if (app.iconUrl) {
-    return `<div class="app-icon has-img" style="background:${bg};color:${fg}"><img class="app-icon-img" src="${escapeHtml(app.iconUrl)}" alt="" loading="lazy"></div>`;
+    return `<div class="app-icon has-img" style="background:${bg};color:${fg}"><img class="app-icon-img" src="${escapeHtml(app.iconUrl)}" data-glyph="${glyph}" alt="" loading="lazy" onerror="this.parentElement.classList.remove('has-img');this.parentElement.textContent=this.dataset.glyph"></div>`;
   }
-  return `<div class="app-icon" style="background:${bg};color:${fg}">${escapeHtml(app.iconGlyph || app.name.slice(0, 2).toUpperCase())}</div>`;
+  return `<div class="app-icon" style="background:${bg};color:${fg}">${glyph}</div>`;
 }
 
 function setAppIconElement(el, app) {
@@ -1232,7 +1340,8 @@ function escapeHtml(str) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function resetFilters() {
@@ -1414,6 +1523,26 @@ document.getElementById('copy-mcp-config').addEventListener('click', async (e) =
   setTimeout(() => (e.target.textContent = 'Copier la configuration MCP'), 1800);
 });
 
+document.getElementById('modal-github-freshness-btn')?.addEventListener('click', async (e) => {
+  const repo = e.currentTarget.dataset.ghRepo;
+  const out = document.getElementById('modal-github-freshness-result');
+  if (!repo || !out) return;
+  out.hidden = false;
+  out.textContent = 'Interrogation de l’API publique GitHub…';
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}`, {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const d = await res.json();
+    const pushed = (d.pushed_at || '').slice(0, 10) || '—';
+    const lic = d.license?.spdx_id || 'Open Source';
+    out.textContent = `GitHub (${repo}) : ★ ${d.stargazers_count ?? 0} · Dernier push : ${pushed} · ${d.open_issues_count ?? 0} issue(s) · Licence : ${lic}`;
+  } catch (err) {
+    out.textContent = `Impossible de lire GitHub (${err.message})`;
+  }
+});
+
 // Builder actions
 document.getElementById('builder-add-app-btn').addEventListener('click', () => {
   const nameEl = document.getElementById('builder-new-name');
@@ -1442,6 +1571,10 @@ document.getElementById('builder-add-app-btn').addEventListener('click', () => {
   if (errEl) errEl.hidden = true;
 
   const tagline = tagEl.value.trim() || 'Application ajoutée dans mon store personnalisé.';
+  let autoFavicon = '';
+  try {
+    autoFavicon = new URL('/favicon.ico', liveUrl).href;
+  } catch {}
   state.builderCustomApps.push({
     id: `custom-${Date.now()}`,
     name,
@@ -1449,9 +1582,10 @@ document.getElementById('builder-add-app-btn').addEventListener('click', () => {
     description: tagline,
     category: 'outils',
     featured: true,
-    accent: '#247958',
+    accent: safeColor(state.builderAccent, '#247958'),
     iconBg: '#e4f2eb',
     iconGlyph: name.slice(0, 2).toUpperCase(),
+    iconUrl: autoFavicon,
     liveUrl,
     repoUrl: liveUrl,
     license: 'Personnalisé',

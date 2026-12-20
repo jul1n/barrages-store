@@ -75,49 +75,49 @@
   <div class="store-shell">
     <aside class="sidebar" aria-label="Catégories et filtres">
       <div class="sidebar-section">
-        <p class="sidebar-title">Catégories</p>
+        <p class="sidebar-title" data-i18n="categories">Catégories</p>
         <div id="category-list" class="category-list" role="group" aria-label="Filtrer par catégorie"></div>
       </div>
 
       <div class="sidebar-section">
-        <p class="sidebar-title">Envies &amp; Usages</p>
+        <p class="sidebar-title" data-i18n="needs_uses">Envies &amp; Usages</p>
         <div class="facet-list" role="group" aria-label="Filtres simples">
-          <button type="button" class="facet-chip" data-facet="forkable" aria-pressed="false">✨ Personnalisable</button>
-          <button type="button" class="facet-chip" data-facet="mobile_optimal" aria-pressed="false">📱 Agréable sur mobile</button>
-          <button type="button" class="facet-chip" data-facet="free_hosting" aria-pressed="false">☁ Publiable gratuitement</button>
-          <button type="button" class="facet-chip" data-facet="local" aria-pressed="false">⚡ Utilisable hors-ligne</button>
+          <button type="button" class="facet-chip" data-facet="forkable" aria-pressed="false" data-i18n="facet_forkable">✨ Personnalisable</button>
+          <button type="button" class="facet-chip" data-facet="mobile_optimal" aria-pressed="false" data-i18n="facet_mobile">📱 Agréable sur mobile</button>
+          <button type="button" class="facet-chip" data-facet="free_hosting" aria-pressed="false" data-i18n="facet_free">☁ Publiable gratuitement</button>
+          <button type="button" class="facet-chip" data-facet="local" aria-pressed="false" data-i18n="facet_offline">⚡ Utilisable hors-ligne</button>
         </div>
       </div>
 
       <!-- Tech / Dev / AI section: hidden by default, shown when Mode Tech & IA is toggled ON -->
       <div class="tech-only-block" data-tech-only hidden>
         <div class="sidebar-section">
-          <p class="sidebar-title">Hébergement &amp; Harnais</p>
+          <p class="sidebar-title" data-i18n="hosting_harness">Hébergement &amp; Harnais</p>
           <div class="facet-list" role="group" aria-label="Filtres techniques">
             <button type="button" class="facet-chip" data-facet="github_pages" aria-pressed="false">GitHub Pages</button>
-            <button type="button" class="facet-chip" data-facet="shared_hosting" aria-pressed="false">Espace mutualisé</button>
+            <button type="button" class="facet-chip" data-facet="shared_hosting" aria-pressed="false" data-i18n="facet_shared">Espace mutualisé</button>
             <button type="button" class="facet-chip" data-facet="vps" aria-pressed="false">VPS</button>
-            <button type="button" class="facet-chip" data-facet="lightweight" aria-pressed="false">Empreinte &lt; 150 Ko</button>
+            <button type="button" class="facet-chip" data-facet="lightweight" aria-pressed="false" data-i18n="facet_light">Empreinte &lt; 150 Ko</button>
           </div>
         </div>
 
         <div class="sidebar-section">
           <p class="sidebar-title" data-i18n="federated_stores">Stores fédérés</p>
           <div id="federation-list" class="federation-list" role="group" aria-label="Activer ou filtrer des stores fédérés"></div>
-          <a class="btn-link small-link" id="submit-store-sidebar-link" href="https://github.com/jul1n/cosmics-store/issues/new?labels=federation&title=F%C3%A9d%C3%A9rer+mon+store+%3A+&body=URL+de+mon+store.json+%3A+https%3A%2F%2F...%0ANom+du+store+%3A+%0ATh%C3%A9matique+%3A+" target="_blank" rel="noopener noreferrer">+ Référencer mon store ↗</a>
+          <a class="btn-link small-link" id="submit-store-sidebar-link" href="https://github.com/jul1n/cosmics-store/issues/new?labels=federation&title=F%C3%A9d%C3%A9rer+mon+store+%3A+&body=URL+de+mon+store.json+%3A+https%3A%2F%2F...%0ANom+du+store+%3A+%0ATh%C3%A9matique+%3A+" target="_blank" rel="noopener noreferrer" data-i18n="submit_store_short">+ Référencer mon store ↗</a>
         </div>
 
         <div class="sidebar-section tech-links-box">
-          <button type="button" class="btn-outline full" data-open-modal="harness-modal">Harnais frugal (mesures)</button>
-          <button type="button" class="btn-outline full" data-open-modal="mcp-modal">Connecter à un LLM (MCP)</button>
+          <button type="button" class="btn-outline full" data-open-modal="harness-modal" data-i18n="btn_harness">Harnais frugal (mesures)</button>
+          <button type="button" class="btn-outline full" data-open-modal="mcp-modal" data-i18n="btn_mcp">Connecter à un LLM (MCP)</button>
         </div>
       </div>
 
       <div class="sidebar-card">
-        <p class="eyebrow">MOI AUSSI JE PEUX LE FAIRE</p>
-        <h3>Créez votre propre App Store gratuit</h3>
-        <p>Choisissez vos apps préférées, ajoutez les vôtres et prévisualisez votre vitrine en 3 minutes — sans coder.</p>
-        <button type="button" class="btn-primary-sm full" data-open-modal="builder-modal">Lancer le créateur</button>
+        <p class="eyebrow" data-i18n="icdt_eyebrow">MOI AUSSI JE PEUX LE FAIRE</p>
+        <h3 data-i18n="sidebar_card_title">Créez votre propre App Store gratuit</h3>
+        <p data-i18n="sidebar_card_desc">Choisissez vos apps préférées, ajoutez les vôtres et prévisualisez votre vitrine en 3 minutes — sans coder.</p>
+        <button type="button" class="btn-primary-sm full" data-open-modal="builder-modal" data-i18n="launch_builder">Lancer le créateur</button>
       </div>
     </aside>
 
@@ -125,7 +125,7 @@
       <section class="hero-store" aria-labelledby="hero-app-title">
         <div class="hero-copy">
           <div class="hero-badges">
-            <span class="pill pill-accent">À la une</span>
+            <span class="pill pill-accent" data-i18n="featured_badge">À la une</span>
             <span class="pill" id="hero-human-pill">Gratuit · Sans compte</span>
             <span class="pill" id="hero-footprint-pill">Personnalisable</span>
           </div>
@@ -177,15 +177,15 @@
       <section class="metrics-strip" aria-label="Indicateurs du store">
         <div class="metric-box">
           <strong id="stat-apps">—</strong>
-          <span>Webapps prêtes à essayer</span>
+          <span data-i18n="stat_ready">Webapps prêtes à essayer</span>
         </div>
         <div class="metric-box">
           <strong id="stat-forkable">—</strong>
-          <span>Libres &amp; personnalisables</span>
+          <span data-i18n="stat_forkable">Libres &amp; personnalisables</span>
         </div>
         <div class="metric-box">
           <strong id="stat-ghpages">—</strong>
-          <span>Publiables gratuitement</span>
+          <span data-i18n="stat_free">Publiables gratuitement</span>
         </div>
         <div class="metric-box">
           <strong id="stat-fourth-val">0 €</strong>
@@ -196,10 +196,10 @@
       <section id="pinned-dock" class="pinned-dock" aria-label="Mon dock d’applications épinglées" hidden>
         <div class="dock-head">
           <div>
-            <strong>📌 Mon dock d’apps</strong>
-            <span class="muted small">Lancez vos favorites en 1 clic · Glissez une icône pour réorganiser</span>
+            <strong data-i18n="dock_title">📌 Mon dock d’apps</strong>
+            <span class="muted small" data-i18n="dock_hint">Lancez vos favorites en 1 clic · Glissez une icône pour réorganiser</span>
           </div>
-          <button type="button" class="btn-link" id="dock-clear-btn">Vider</button>
+          <button type="button" class="btn-link" id="dock-clear-btn" data-i18n="dock_clear">Vider</button>
         </div>
         <div id="dock-items" class="dock-items" role="list"></div>
       </section>
@@ -217,37 +217,37 @@
         </div>
 
         <div id="collections-bar" class="collections-bar" role="group" aria-label="Parcours thématiques">
-          <button type="button" class="collection-pill" data-collection="atelier" aria-pressed="false">🎓 Animer un atelier / une classe</button>
-          <button type="button" class="collection-pill" data-collection="quotidien" aria-pressed="false">🛡 Quotidien libre &amp; sans pub</button>
-          <button type="button" class="collection-pill" data-collection="lecture" aria-pressed="false">📚 Lire, écouter &amp; explorer</button>
+          <button type="button" class="collection-pill" data-collection="atelier" aria-pressed="false" data-i18n="col_atelier">🎓 Animer un atelier / une classe</button>
+          <button type="button" class="collection-pill" data-collection="quotidien" aria-pressed="false" data-i18n="col_quotidien">🛡 Quotidien libre &amp; sans pub</button>
+          <button type="button" class="collection-pill" data-collection="lecture" aria-pressed="false" data-i18n="col_lecture">📚 Lire, écouter &amp; explorer</button>
         </div>
 
         <div id="apps-grid" class="apps-grid"></div>
         <div id="empty-state" class="empty-state" hidden>
-          <h3>Aucune application ne correspond à ces critères</h3>
-          <p>Essayez d'élargir votre recherche ou de retirer un filtre.</p>
-          <button type="button" class="btn-secondary" id="empty-reset-btn">Afficher tout le store</button>
+          <h3 data-i18n="empty_title">Aucune application ne correspond à ces critères</h3>
+          <p data-i18n="empty_desc">Essayez d'élargir votre recherche ou de retirer un filtre.</p>
+          <button type="button" class="btn-secondary" id="empty-reset-btn" data-i18n="empty_btn">Afficher tout le store</button>
         </div>
       </section>
 
       <section class="ecosystem-grid" aria-label="Comment s'approprier Cosmics">
         <article class="eco-card">
-          <p class="eyebrow">01 · UTILISER</p>
-          <h3>Gratuit, sans compte, sur PC &amp; Mobile</h3>
-          <p>Ouvrez un outil directement dans votre navigateur : vos fichiers et vos données restent sur votre appareil, sans inscription ni publicité.</p>
-          <a class="btn-link" href="#catalog">Parcourir les apps ↑</a>
+          <p class="eyebrow" data-i18n="eco1_eyebrow">01 · UTILISER</p>
+          <h3 data-i18n="eco1_title">Gratuit, sans compte, sur PC &amp; Mobile</h3>
+          <p data-i18n="eco1_desc">Ouvrez un outil directement dans votre navigateur : vos fichiers et vos données restent sur votre appareil, sans inscription ni publicité.</p>
+          <a class="btn-link" href="#catalog" data-i18n="eco1_cta">Parcourir les apps ↑</a>
         </article>
         <article class="eco-card">
-          <p class="eyebrow">02 · PERSONNALISER</p>
-          <h3>« Moi aussi je peux le faire »</h3>
-          <p>Chaque application libre propose des idées concrètes pour en créer votre propre variante — pour votre classe, votre association ou votre quotidien.</p>
-          <button type="button" class="btn-link" data-open-modal="builder-modal">Créer mon propre store →</button>
+          <p class="eyebrow" data-i18n="eco2_eyebrow">02 · PERSONNALISER</p>
+          <h3 data-i18n="eco2_title">« Moi aussi je peux le faire »</h3>
+          <p data-i18n="eco2_desc">Chaque application libre propose des idées concrètes pour en créer votre propre variante — pour votre classe, votre association ou votre quotidien.</p>
+          <button type="button" class="btn-link" data-open-modal="builder-modal" data-i18n="eco2_cta">Créer mon propre store →</button>
         </article>
         <article class="eco-card">
-          <p class="eyebrow">03 · ALLER PLUS LOIN</p>
-          <h3>Atelier Développeurs, Hébergement &amp; IA</h3>
-          <p>Envie d’explorer la compatibilité (GitHub Pages, mutualisé, VPS), les mesures de sobriété, les stores fédérés ou la connexion MCP ?</p>
-          <button type="button" class="btn-link" id="eco-enable-tech-btn">Activer le Mode Tech &amp; IA →</button>
+          <p class="eyebrow" data-i18n="eco3_eyebrow">03 · ALLER PLUS LOIN</p>
+          <h3 data-i18n="eco3_title">Atelier Développeurs, Hébergement &amp; IA</h3>
+          <p data-i18n="eco3_desc">Envie d’explorer la compatibilité (GitHub Pages, mutualisé, VPS), les mesures de sobriété, les stores fédérés ou la connexion MCP ?</p>
+          <button type="button" class="btn-link" id="eco-enable-tech-btn" data-i18n="eco3_cta">Activer le Mode Tech &amp; IA →</button>
         </article>
       </section>
     </main>
@@ -377,8 +377,10 @@
           <div class="modal-cta-bar" style="margin-top:16px">
             <button id="modal-copy-json" type="button" class="btn-outline">Copier la fiche JSON</button>
             <button id="modal-copy-badge" type="button" class="btn-outline">Copier le badge SVG (HTML)</button>
+            <button id="modal-github-freshness-btn" type="button" class="btn-outline" hidden>Vérifier fraîcheur GitHub</button>
             <div id="modal-stack-tags" class="tag-row"></div>
           </div>
+          <p id="modal-github-freshness-result" class="muted small" style="margin:8px 0 0" hidden></p>
         </div>
       </details>
     </div>
