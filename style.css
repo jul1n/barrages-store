@@ -1001,6 +1001,7 @@ dialog[open] { display: flex; flex-direction: column; }
 }
 .shot-img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
@@ -1024,6 +1025,7 @@ dialog[open] { display: flex; flex-direction: column; }
 }
 .shot-img-mobile {
   width: 100%;
+  height: auto;
   aspect-ratio: 9 / 17.5;
   max-height: 255px;
   object-fit: cover;
