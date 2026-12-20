@@ -33,10 +33,11 @@
 
   <!-- Custom store preview banner (hidden unless user previews their own store) -->
   <div id="custom-preview-banner" class="custom-banner" hidden>
-    <span>✨ Vous prévisualisez votre store personnalisé : <strong id="custom-banner-name"></strong></span>
+    <span id="custom-banner-label">✨ Vous prévisualisez votre store personnalisé : <strong id="custom-banner-name"></strong></span>
     <div class="custom-banner-actions">
-      <button type="button" class="btn-outline-sm" data-open-modal="builder-modal">Modifier</button>
-      <button type="button" class="btn-outline-sm" id="exit-custom-store-btn">Revenir à Cosmics Store</button>
+      <button type="button" class="btn-outline-sm" id="copy-custom-banner-link">🔗 Copier le lien partageable</button>
+      <button type="button" class="btn-outline-sm" data-open-modal="builder-modal" data-i18n="edit">Modifier</button>
+      <button type="button" class="btn-outline-sm" id="exit-custom-store-btn" data-i18n="back_to_cosmics">Revenir à Cosmics Store</button>
     </div>
   </div>
 
@@ -56,14 +57,17 @@
         <span class="sr-only">Rechercher une application</span>
         <span class="search-icon" aria-hidden="true">⌕</span>
         <input id="search-input" type="search" placeholder="Rechercher un outil, un jeu, un usage…" autocomplete="off">
+        <kbd class="search-kbd" aria-hidden="true" title="Appuyez sur / ou Ctrl+K pour rechercher">/</kbd>
       </label>
 
       <nav class="top-actions" aria-label="Outils du store">
         <button type="button" class="btn-ghost" id="pwa-install-btn" hidden>Installer</button>
+        <button type="button" class="btn-icon-pill" id="theme-toggle" aria-pressed="false" title="Basculer le thème clair / sombre" aria-label="Basculer le thème clair ou sombre">◐</button>
+        <button type="button" class="btn-icon-pill" id="lang-toggle" title="Switch language (FR / EN)" aria-label="Changer de langue">EN</button>
         <button type="button" class="btn-tech-toggle" id="tech-mode-toggle" aria-pressed="false" title="Afficher les options développeurs, hébergement, harnais et MCP">
-          ⚙ <span class="hide-xs">Mode </span>Tech<span class="hide-xs"> &amp; IA</span>
+          ⚙ <span class="hide-xs" data-i18n="tech_prefix">Mode </span>Tech<span class="hide-xs" data-i18n="tech_suffix"> &amp; IA</span>
         </button>
-        <button type="button" class="btn-primary-sm" data-open-modal="builder-modal">Créer mon store</button>
+        <button type="button" class="btn-primary-sm" data-open-modal="builder-modal"><span class="hide-xs" data-i18n="create_store">Créer mon store</span><span class="show-xs">+ Store</span></button>
       </nav>
     </div>
   </header>
@@ -98,8 +102,9 @@
         </div>
 
         <div class="sidebar-section">
-          <p class="sidebar-title">Stores fédérés</p>
+          <p class="sidebar-title" data-i18n="federated_stores">Stores fédérés</p>
           <div id="federation-list" class="federation-list" role="group" aria-label="Activer ou filtrer des stores fédérés"></div>
+          <a class="btn-link small-link" id="submit-store-sidebar-link" href="https://github.com/jul1n/cosmics-store/issues/new?labels=federation&title=F%C3%A9d%C3%A9rer+mon+store+%3A+&body=URL+de+mon+store.json+%3A+https%3A%2F%2F...%0ANom+du+store+%3A+%0ATh%C3%A9matique+%3A+" target="_blank" rel="noopener noreferrer">+ Référencer mon store ↗</a>
         </div>
 
         <div class="sidebar-section tech-links-box">
@@ -202,13 +207,19 @@
       <section id="catalog" class="catalog-section" aria-labelledby="catalog-title">
         <div class="section-head">
           <div>
-            <p class="eyebrow">CATALOGUE</p>
-            <h2 id="catalog-title">Applications &amp; Webapps</h2>
+            <p class="eyebrow" data-i18n="catalog_eyebrow">CATALOGUE</p>
+            <h2 id="catalog-title" data-i18n="catalog_title">Applications &amp; Webapps</h2>
           </div>
           <div class="catalog-controls">
             <span id="results-count" class="muted" role="status"></span>
-            <button id="reset-filters-btn" type="button" class="btn-link" hidden>Tout afficher</button>
+            <button id="reset-filters-btn" type="button" class="btn-link" hidden data-i18n="show_all">Tout afficher</button>
           </div>
+        </div>
+
+        <div id="collections-bar" class="collections-bar" role="group" aria-label="Parcours thématiques">
+          <button type="button" class="collection-pill" data-collection="atelier" aria-pressed="false">🎓 Animer un atelier / une classe</button>
+          <button type="button" class="collection-pill" data-collection="quotidien" aria-pressed="false">🛡 Quotidien libre &amp; sans pub</button>
+          <button type="button" class="collection-pill" data-collection="lecture" aria-pressed="false">📚 Lire, écouter &amp; explorer</button>
         </div>
 
         <div id="apps-grid" class="apps-grid"></div>
@@ -365,6 +376,7 @@
 
           <div class="modal-cta-bar" style="margin-top:16px">
             <button id="modal-copy-json" type="button" class="btn-outline">Copier la fiche JSON</button>
+            <button id="modal-copy-badge" type="button" class="btn-outline">Copier le badge SVG (HTML)</button>
             <div id="modal-stack-tags" class="tag-row"></div>
           </div>
         </div>
@@ -382,11 +394,19 @@
       <button type="button" class="icon-close" data-close-modal aria-label="Fermer">✕</button>
     </div>
     <div class="modal-body">
-      <p class="muted" style="margin:0">Composez votre vitrine d'applications préférées — sans écrire une ligne de code ni de JSON. Vous pouvez la prévisualiser immédiatement ici, puis la publier gratuitement sur GitHub Pages.</p>
+      <p class="muted" style="margin:0">Composez votre vitrine d'applications préférées — sans écrire une ligne de code ni de JSON. Partagez-la instantanément par lien (même sans compte GitHub) ou publiez-la gratuitement sur GitHub Pages.</p>
+
+      <div class="builder-kits-bar" aria-label="Kits de démarrage rapides">
+        <span class="muted small" style="font-weight:650">Kits rapides :</span>
+        <button type="button" class="kit-pill" data-kit="atelier">🎓 Kit Enseignant / Atelier</button>
+        <button type="button" class="kit-pill" data-kit="quotidien">🛡 Kit Quotidien sans pub</button>
+        <button type="button" class="kit-pill" data-kit="barrages">🌊 Kit Barrages</button>
+        <button type="button" class="kit-pill" data-kit="all">✦ Tout cocher</button>
+      </div>
 
       <div class="builder-grid">
         <div class="builder-panel">
-          <h4>1. Donnez un nom à votre store</h4>
+          <h4>1. Identité &amp; couleur de votre store</h4>
           <label class="field">
             <span>Nom du store</span>
             <input id="builder-store-name" type="text" placeholder="Ex : Les outils de Marie, Le Store du Lycée…">
@@ -399,6 +419,16 @@
             <span>Courte description</span>
             <input id="builder-tagline" type="text" placeholder="Ex : Mes outils gratuits et libres du quotidien.">
           </label>
+          <div class="field">
+            <span>Couleur d’accent</span>
+            <div id="builder-accent-swatches" class="accent-swatches" role="group" aria-label="Couleur du store">
+              <button type="button" class="swatch" data-accent="#247958" style="--sw:#247958" aria-pressed="true" title="Émeraude Cosmics"></button>
+              <button type="button" class="swatch" data-accent="#1d5fa7" style="--sw:#1d5fa7" aria-pressed="false" title="Bleu Océan"></button>
+              <button type="button" class="swatch" data-accent="#b84a27" style="--sw:#b84a27" aria-pressed="false" title="Terracotta"></button>
+              <button type="button" class="swatch" data-accent="#6c3ca8" style="--sw:#6c3ca8" aria-pressed="false" title="Prune"></button>
+              <button type="button" class="swatch" data-accent="#2c4251" style="--sw:#2c4251" aria-pressed="false" title="Ardoise"></button>
+            </div>
+          </div>
 
           <h4 style="margin-top:18px">3. Ajouter une de vos propres apps (optionnel)</h4>
           <div class="add-custom-app-box">
@@ -421,10 +451,12 @@
       </div>
 
       <div class="builder-footer-bar">
-        <button type="button" class="btn-primary" id="builder-preview-btn">✨ Prévisualiser mon store maintenant</button>
-        <button type="button" class="btn-secondary" id="builder-download-btn">Télécharger mon store.json</button>
-        <a class="btn-outline" href="https://github.com/jul1n/cosmics-store/generate" target="_blank" rel="noopener noreferrer">Publier gratuitement sur GitHub Pages ↗</a>
+        <button type="button" class="btn-primary" id="builder-preview-btn">✨ Prévisualiser maintenant</button>
+        <button type="button" class="btn-secondary" id="builder-share-url-btn">🔗 Copier le lien partageable (sans GitHub)</button>
+        <button type="button" class="btn-outline" id="builder-download-btn">Télécharger store.json</button>
+        <a class="btn-outline" href="https://github.com/jul1n/cosmics-store/generate" target="_blank" rel="noopener noreferrer">Publier sur GitHub Pages ↗</a>
       </div>
+      <p id="builder-share-status" class="muted small" style="margin:0" hidden></p>
 
       <details class="tech-details">
         <summary>📖 Comment mettre votre store en ligne gratuitement en 3 étapes</summary>
@@ -446,6 +478,9 @@
             <button type="submit" class="btn-primary-sm">Fédérer ce store</button>
           </form>
           <p id="custom-store-status" class="muted small"></p>
+          <div style="margin-top:10px">
+            <a class="btn-outline" id="submit-store-issue-link" href="https://github.com/jul1n/cosmics-store/issues/new?labels=federation&title=R%C3%A9f%C3%A9rencer+mon+store+f%C3%A9d%C3%A9r%C3%A9&body=Nom+du+store+%3A+%0AURL+du+store.json+%3A+https%3A%2F%2F...%0ADescription+%3A+" target="_blank" rel="noopener noreferrer">🌍 Référencer mon store dans le réseau Cosmics ↗</a>
+          </div>
         </div>
       </details>
     </div>
@@ -475,8 +510,9 @@
     <div class="modal-body">
       <p>Cosmics Store expose son catalogue et son harnais à deux niveaux pour les agents IA :</p>
       <ul class="check-list">
-        <li><strong>Découverte statique (GitHub Pages)</strong> : <a href="llms.txt" target="_blank" rel="noopener"><code>llms.txt</code></a> et <a href="data/store.json" target="_blank" rel="noopener"><code>data/store.json</code></a> directement lisibles par tout LLM web.</li>
-        <li><strong>Serveur MCP local / distant</strong> : <code>mcp/server.mjs</code> (Node.js sans dépendance) expose les outils <code>list_apps</code>, <code>get_app_details</code>, <code>list_federated_stores</code>, <code>get_harness</code> et <code>scaffold_app_entry</code>.</li>
+        <li><strong>Découverte statique (GitHub Pages)</strong> : <a href="llms.txt" target="_blank" rel="noopener noreferrer"><code>llms.txt</code></a> et <a href="data/store.json" target="_blank" rel="noopener noreferrer"><code>data/store.json</code></a> directement lisibles par tout LLM web.</li>
+        <li><strong>Serveur MCP stdio (local)</strong> : <code>mcp/server.mjs</code> (Node.js sans dépendance) — outils <code>list_apps</code>, <code>get_app_details</code>, <code>list_federated_stores</code>, <code>get_harness</code>, <code>scaffold_app_entry</code>.</li>
+        <li><strong>Passerelle MCP HTTP distante</strong> : <code>mcp/http-server.mjs</code> (VPS Oracle / Node) ou <code>mcp/cloudflare-worker.mjs</code> (Cloudflare Worker gratuit) pour exposer <code>POST /mcp</code> sans installation locale.</li>
       </ul>
       <h4>Exemple de configuration client MCP (Claude Desktop, Antigravity, Cursor)</h4>
       <pre class="code-block"><code>{

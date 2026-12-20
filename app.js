@@ -13,10 +13,276 @@ const state = {
   isCustomPreview: false,
   builderSelectedIds: new Set(['slideslim', 'monphy', 'geodam', 'audiolivreur', 'bloqueur']),
   builderCustomApps: [],
+  builderAccent: '#247958',
   pinnedIds: [],
+  collection: null,
+  theme: 'light',
+  lang: 'fr',
+  isSharedHashPreview: false,
 };
 
 const PINNED_APPS_KEY = 'cosmics-pinned-apps-v1';
+const THEME_KEY = 'cosmics-theme-v1';
+const LANG_KEY = 'cosmics-lang-v1';
+
+const COLLECTIONS = {
+  atelier: ['geodam', '7familles', 'energenie6p', 'oracle-demo'],
+  quotidien: ['slideslim', 'bloqueur', 'monphy', 'compil'],
+  lecture: ['audiolivreur', 'bibi-epub', 'habita-scope', 'rebond-veille'],
+};
+
+const BUILDER_KITS = {
+  atelier: {
+    name: 'Le Store de la Classe',
+    tagline: 'Jeux pédagogiques, quiz et outils gratuits sans compte pour animer un atelier.',
+    accent: '#1d5fa7',
+    ids: ['geodam', '7familles', 'energenie6p', 'oracle-demo', 'slideslim'],
+  },
+  quotidien: {
+    name: 'Mes Outils Libres du Quotidien',
+    tagline: 'Utilitaires rapides, sans pub et sans compte pour PC et Mobile.',
+    accent: '#247958',
+    ids: ['slideslim', 'bloqueur', 'monphy', 'compil', 'audiolivreur'],
+  },
+  barrages: {
+    name: 'Mon Store Barrages & Territoire',
+    tagline: 'Cartes, jeux et observatoires autour des barrages et du territoire.',
+    accent: '#2c4251',
+    ids: ['geodam', '7familles', 'concours-photo-cfbr', 'habita-scope', 'bailance-maquette'],
+  },
+  all: {
+    name: 'Ma Sélection Complète',
+    tagline: 'Toutes les webapps libres et gratuites du catalogue Cosmics.',
+    accent: '#247958',
+    ids: null,
+  },
+};
+
+const ACCENT_PALETTES = {
+  '#247958': { dark: '#195840', soft: '#e4f2eb' },
+  '#1d5fa7': { dark: '#15447a', soft: '#e3effc' },
+  '#b84a27': { dark: '#8d361b', soft: '#fbeae4' },
+  '#6c3ca8': { dark: '#4f2a7d', soft: '#f0e7fb' },
+  '#2c4251': { dark: '#1e2e39', soft: '#e6eef2' },
+};
+
+const I18N = {
+  fr: {
+    create_store: 'Créer mon store',
+    tech_prefix: 'Mode ',
+    tech_suffix: ' & IA',
+    edit: 'Modifier',
+    back_to_cosmics: 'Revenir à Cosmics Store',
+    federated_stores: 'Stores fédérés',
+    catalog_eyebrow: 'CATALOGUE',
+    catalog_title: 'Applications & Webapps',
+    show_all: 'Tout afficher',
+    search_placeholder: 'Rechercher un outil, un jeu, un usage…',
+    subtitle_default: 'Webapps gratuites, libres & personnalisables',
+    hero_try: 'Essayer gratuitement ↗',
+    hero_remix: '✨ Faire ma version',
+    hero_preview: 'Aperçu PC & Mobile',
+    card_try: 'Essayer ↗',
+    card_customize: 'Personnaliser',
+    card_details: 'Fiche',
+  },
+  en: {
+    create_store: 'Create my store',
+    tech_prefix: '',
+    tech_suffix: ' & AI',
+    edit: 'Edit',
+    back_to_cosmics: 'Back to Cosmics Store',
+    federated_stores: 'Federated stores',
+    catalog_eyebrow: 'CATALOG',
+    catalog_title: 'Apps & Webapps',
+    show_all: 'Show all',
+    search_placeholder: 'Search a tool, game, or use case…',
+    subtitle_default: 'Free, open-source & customizable webapps',
+    hero_try: 'Try for free ↗',
+    hero_remix: '✨ Make my version',
+    hero_preview: 'PC & Mobile preview',
+    card_try: 'Try ↗',
+    card_customize: 'Customize',
+    card_details: 'Details',
+  },
+};
+
+function t(key) {
+  return I18N[state.lang]?.[key] ?? I18N.fr[key] ?? key;
+}
+
+function applyDarkMode(theme) {
+  state.theme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = state.theme;
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(state.theme === 'dark'));
+    btn.textContent = state.theme === 'dark' ? '☀' : '◐';
+  }
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.content = state.theme === 'dark' ? '#0f1312' : state.builderAccent || '#247958';
+}
+
+function applyStoreAccent(accentColor) {
+  const hex = safeColor(accentColor, '#247958');
+  const root = document.documentElement.style;
+  root.setProperty('--accent', hex);
+  const preset = ACCENT_PALETTES[hex.toLowerCase()];
+  if (state.theme !== 'dark') {
+    root.setProperty('--accent-dark', preset ? preset.dark : hex);
+    root.setProperty('--accent-soft', preset ? preset.soft : '#e4f2eb');
+  } else {
+    root.removeProperty('--accent-dark');
+    root.removeProperty('--accent-soft');
+  }
+}
+
+function applyLang(lang) {
+  state.lang = lang === 'en' ? 'en' : 'fr';
+  document.documentElement.lang = state.lang;
+  const langBtn = document.getElementById('lang-toggle');
+  if (langBtn) langBtn.textContent = state.lang === 'fr' ? 'EN' : 'FR';
+  const searchInput = document.getElementById('search-input');
+  if (searchInput) searchInput.placeholder = t('search_placeholder');
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const val = t(el.dataset.i18n);
+    if (val !== undefined) el.textContent = val;
+  });
+  const heroOpen = document.getElementById('hero-open-btn');
+  const heroRemix = document.getElementById('hero-remix-btn');
+  const heroDetails = document.getElementById('hero-details-btn');
+  if (heroOpen) heroOpen.textContent = t('hero_try');
+  if (heroRemix) heroRemix.textContent = t('hero_remix');
+  if (heroDetails) heroDetails.textContent = t('hero_preview');
+}
+
+function bytesToBase64Url(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlToBytes(str) {
+  const pad = '='.repeat((4 - (str.length % 4)) % 4);
+  const b64 = (str + pad).replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function encodeSharedStoreHash(payloadObj) {
+  const raw = new TextEncoder().encode(JSON.stringify(payloadObj));
+  if (typeof CompressionStream === 'function') {
+    try {
+      const cs = new CompressionStream('deflate-raw');
+      const writer = cs.writable.getWriter();
+      writer.write(raw);
+      writer.close();
+      const compressed = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+      return `z:${bytesToBase64Url(compressed)}`;
+    } catch {}
+  }
+  return `u:${bytesToBase64Url(raw)}`;
+}
+
+async function decodeSharedStoreHash(token) {
+  if (!token || typeof token !== 'string') return null;
+  const prefix = token.slice(0, 2);
+  const body = token.slice(2);
+  const bytes = base64UrlToBytes(body);
+  let jsonStr = '';
+  if (prefix === 'z:' && typeof DecompressionStream === 'function') {
+    const ds = new DecompressionStream('deflate-raw');
+    const writer = ds.writable.getWriter();
+    writer.write(bytes);
+    writer.close();
+    jsonStr = await new Response(ds.readable).text();
+  } else if (prefix === 'u:') {
+    jsonStr = new TextDecoder().decode(bytes);
+  } else {
+    return null;
+  }
+  return JSON.parse(jsonStr);
+}
+
+function buildCompactSharePayload(customStore) {
+  const catalogIds = new Set((state.originalCatalog?.apps || []).map((a) => a.id));
+  const ids = [];
+  const custom = [];
+  for (const app of customStore.apps || []) {
+    if (catalogIds.has(app.id)) ids.push(app.id);
+    else custom.push({ n: app.name, u: app.liveUrl, d: app.tagline });
+  }
+  return {
+    n: customStore.store.name,
+    o: customStore.store.owner?.name || 'Créateur',
+    t: customStore.store.tagline || '',
+    a: customStore.store.theme?.accent || '#247958',
+    ids,
+    c: custom,
+  };
+}
+
+function expandSharedStorePayload(p, baseCatalog) {
+  const name = String(p?.n || 'Store partagé').slice(0, 80);
+  const owner = String(p?.o || 'Communauté').slice(0, 60);
+  const tagline = String(p?.t || 'Sélection partagée via Cosmics Store.').slice(0, 160);
+  const accent = safeColor(p?.a, '#247958');
+  const slug = normalize(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'store-partage';
+  const idSet = new Set(Array.isArray(p?.ids) ? p.ids : []);
+  const picked = (baseCatalog.apps || []).filter((a) => idSet.has(a.id));
+  const customApps = (Array.isArray(p?.c) ? p.c : [])
+    .filter((c) => c && c.n && safeHttpUrl(c.u, ''))
+    .map((c, idx) => {
+      const liveUrl = safeHttpUrl(c.u, '#');
+      const desc = String(c.d || 'Application partagée.').slice(0, 180);
+      return {
+        id: `shared-${idx}-${Date.now()}`,
+        name: String(c.n).slice(0, 70),
+        tagline: desc,
+        description: desc,
+        category: 'outils',
+        featured: true,
+        accent,
+        iconBg: '#e4f2eb',
+        iconGlyph: String(c.n).slice(0, 2).toUpperCase(),
+        liveUrl,
+        repoUrl: liveUrl,
+        license: 'Partagé',
+        openSource: true,
+        forkable: false,
+        stack: ['Webapp'],
+        devices: {
+          pc: { supported: true, rating: 'optimal', highlights: ['Accessible dans tout navigateur PC'], previewNotes: desc },
+          mobile: { supported: true, rating: 'optimal', highlights: ['Accessible sur smartphone'], previewNotes: desc },
+        },
+        hosting: {
+          github_pages: { compatible: true, level: 'natif', note: 'Lien web public.' },
+          shared_hosting: { compatible: true, level: 'natif', note: 'Compatible.' },
+          vps: { compatible: true, level: 'natif', note: 'Compatible.' },
+          local: { compatible: true, level: 'partiel', note: 'Selon l’application.' },
+        },
+        harness: { footprint: 'Léger', estimatedSizeKb: 80, dependencies: 'Web', speed: 'Rapide', privacy: 'Externe', security: [] },
+        contribute: { goodFor: ['Découvrir cette application'], customizeTip: 'Ajoutée dans un store partagé.' },
+      };
+    });
+
+  return {
+    $schema: './store.schema.json',
+    protocolVersion: 'cosmics-store/1.0',
+    store: {
+      id: slug,
+      name,
+      tagline,
+      owner: { name: owner },
+      theme: { accent },
+      updatedAt: new Date().toISOString().slice(0, 10),
+    },
+    categories: baseCatalog.categories,
+    apps: [...customApps, ...picked],
+  };
+}
 
 function loadPinnedIds() {
   try {
@@ -226,7 +492,25 @@ async function loadData(catalogUrl = './data/store.json', { restoreCustom = true
   state.stores.clear();
 
   let restoredCustom = false;
-  if (restoreCustom && catalogUrl === './data/store.json') {
+  if (location.hash.startsWith('#store=')) {
+    try {
+      const token = decodeURIComponent(location.hash.slice('#store='.length));
+      const payload = await decodeSharedStoreHash(token);
+      if (payload) {
+        const sharedCatalog = expandSharedStorePayload(payload, primaryData);
+        validateCatalog(sharedCatalog);
+        state.primaryCatalog = sharedCatalog;
+        state.isCustomPreview = true;
+        state.isSharedHashPreview = true;
+        hydrateStoreEntry(sharedCatalog, './data/store.json', 'community', true);
+        restoredCustom = true;
+      }
+    } catch (err) {
+      console.warn('Lien #store= invalide ignoré:', err.message);
+    }
+  }
+
+  if (!restoredCustom && restoreCustom && catalogUrl === './data/store.json') {
     try {
       const savedRaw = localStorage.getItem(CUSTOM_STORE_KEY);
       if (savedRaw) {
@@ -234,6 +518,7 @@ async function loadData(catalogUrl = './data/store.json', { restoreCustom = true
         validateCatalog(savedCatalog);
         state.primaryCatalog = savedCatalog;
         state.isCustomPreview = true;
+        state.isSharedHashPreview = false;
         hydrateStoreEntry(savedCatalog, './data/store.json', 'verified', true);
         restoredCustom = true;
       }
@@ -350,15 +635,16 @@ function renderPinnedDock() {
 
 function renderHeader() {
   const { store } = state.primaryCatalog;
+  applyStoreAccent(store.theme?.accent || '#247958');
   const activeCount = [...state.stores.values()].filter((s) => s.enabled).length;
   document.getElementById('store-name').textContent = store.name;
   document.getElementById('store-owner-badge').textContent =
     activeCount > 1
       ? `Mode fédéré · ${activeCount} stores actifs`
       : state.isCustomPreview
-        ? `Aperçu personnalisé · Par ${store.owner?.name || 'vous'}`
-        : 'Webapps gratuites, libres & personnalisables';
-  document.title = `${store.name} — Webapps gratuites, libres & personnalisables`;
+        ? `${state.isSharedHashPreview ? 'Store partagé' : 'Aperçu personnalisé'} · Par ${store.owner?.name || 'vous'}`
+        : t('subtitle_default');
+  document.title = `${store.name} — ${t('subtitle_default')}`;
 
   const banner = document.getElementById('custom-preview-banner');
   banner.hidden = !state.isCustomPreview;
@@ -553,6 +839,9 @@ function renderApps() {
   const multipleStoresActive = [...state.stores.values()].filter((s) => s.enabled).length > 1;
 
   const filtered = getAllActiveApps().filter((app) => {
+    if (state.collection && COLLECTIONS[state.collection]) {
+      if (!COLLECTIONS[state.collection].includes(app.id)) return false;
+    }
     if (state.category !== 'all' && app.category !== state.category) return false;
     if (!matchesFacets(app)) return false;
     if (q) {
@@ -635,8 +924,8 @@ function renderApps() {
       ${chipsHtml}
       <div class="harness-line">${escapeHtml(footerLine)}</div>
       <div class="app-card-actions">
-        <a class="btn-primary-sm btn-launch" href="${escapeHtml(safeHttpUrl(app.liveUrl))}" target="_blank" rel="noopener noreferrer">Essayer ↗</a>
-        <button type="button" class="btn-outline" data-details-id="${escapeHtml(app._federatedKey)}">${app.forkable ? 'Personnaliser' : 'Fiche'}</button>
+        <a class="btn-primary-sm btn-launch" href="${escapeHtml(safeHttpUrl(app.liveUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('card_try'))}</a>
+        <button type="button" class="btn-outline" data-details-id="${escapeHtml(app._federatedKey)}">${escapeHtml(app.forkable ? t('card_customize') : t('card_details'))}</button>
         <button type="button" class="btn-pin" data-pin-id="${escapeHtml(app.id)}" aria-pressed="${String(state.pinnedIds.includes(app.id))}" title="${state.pinnedIds.includes(app.id) ? 'Retirer du dock' : 'Épingler dans mon dock'}" aria-label="Épingler ${escapeHtml(app.name)}">📌</button>
       </div>
     `;
@@ -647,7 +936,7 @@ function renderApps() {
     grid.appendChild(card);
   }
 
-  const hasFilters = state.category !== 'all' || state.facets.size > 0 || state.query.length > 0;
+  const hasFilters = state.category !== 'all' || state.facets.size > 0 || state.query.length > 0 || Boolean(state.collection);
   document.getElementById('results-count').textContent = `${filtered.length} application${filtered.length > 1 ? 's' : ''}`;
   document.getElementById('reset-filters-btn').hidden = !hasFilters;
   document.getElementById('empty-state').hidden = filtered.length > 0;
@@ -897,6 +1186,7 @@ function buildCustomStoreJson({ portableAssets = false } = {}) {
       name,
       tagline,
       owner: { name: owner },
+      theme: { accent: safeColor(state.builderAccent, '#247958') },
       updatedAt: new Date().toISOString().slice(0, 10),
     },
     federation: {
@@ -948,9 +1238,10 @@ function escapeHtml(str) {
 function resetFilters() {
   state.category = 'all';
   state.query = '';
+  state.collection = null;
   state.facets.clear();
   document.getElementById('search-input').value = '';
-  document.querySelectorAll('.facet-chip').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  document.querySelectorAll('.facet-chip, .collection-pill').forEach((b) => b.setAttribute('aria-pressed', 'false'));
   renderCategories();
   renderApps();
 }
@@ -1058,15 +1349,26 @@ document.getElementById('modal-share-link')?.addEventListener('click', async (e)
   setTimeout(() => (e.target.textContent = '🔗 Partager'), 2000);
 });
 
-// Copy AI Remix Prompt
+// Copy Enriched Frugal AI Remix Prompt
 document.getElementById('modal-copy-prompt').addEventListener('click', async (e) => {
   if (!state.activeApp) return;
   const app = state.activeApp;
-  const prompt = `Je veux créer ma propre version personnalisée de "${app.name}" à partir de son projet open-source (${app.repoUrl || app.liveUrl}).
-Idée de départ : ${app.contribute?.customizeTip || app.tagline}
-Guide-moi étape par étape, en français simple et sans jargon technique, pour l'adapter à mon besoin et la mettre en ligne gratuitement sur GitHub Pages.`;
+  const stackStr = (app.stack || ['HTML', 'CSS', 'JavaScript']).join(', ');
+  const hostingTarget = app.hosting?.github_pages?.compatible
+    ? 'GitHub Pages (100 % statique, gratuit, sans serveur)'
+    : 'Hébergement mutualisé PHP ou VPS';
+  const prompt = `Je veux créer ma propre version personnalisée de "${app.name}" à partir de son dépôt open-source : ${app.repoUrl || app.liveUrl}
+- Usage actuel : ${app.tagline}
+- Idée de personnalisation : ${app.contribute?.customizeTip || app.tagline}
+- Stack existante : ${stackStr} (${app.license || 'Open Source'})
+- Cible de publication : ${hostingTarget}
+
+Consignes strictes (Harnais Frugal Cosmics) :
+1. Guide-moi étape par étape en français simple, sans jargon inutile.
+2. Préserve la sobriété du projet : pas de framework lourd, cœur < 150 Ko, zéro tracker, fonctionnement sans compte (local-first), zéro débordement horizontal sur mobile (390px).
+3. Donne-moi les modifications exactes à appliquer et la procédure pour publier ma version gratuitement.`;
   const ok = await copyText(prompt);
-  e.target.textContent = ok ? 'Prompt copié ✓ Collez-le dans votre IA' : 'Copie impossible sur ce navigateur';
+  e.target.textContent = ok ? 'Prompt frugal copié ✓ Collez-le dans votre IA' : 'Copie impossible sur ce navigateur';
   setTimeout(() => (e.target.textContent = '✨ Copier un prompt IA pour la personnaliser'), 2500);
 });
 
@@ -1089,6 +1391,16 @@ document.getElementById('modal-copy-json').addEventListener('click', async (e) =
   const ok = await copyText(JSON.stringify(cleanApp, null, 2));
   e.target.textContent = ok ? 'JSON copié ✓' : 'Copie impossible';
   setTimeout(() => (e.target.textContent = 'Copier la fiche JSON'), 1800);
+});
+
+document.getElementById('modal-copy-badge')?.addEventListener('click', async (e) => {
+  if (!state.activeApp) return;
+  const appUrl = `${CANONICAL_STORE_BASE}?app=${encodeURIComponent(state.activeApp.id)}`;
+  const badgeUrl = `${CANONICAL_STORE_BASE}assets/badge-cosmics-store.svg`;
+  const html = `<a href="${appUrl}" target="_blank" rel="noopener noreferrer"><img src="${badgeUrl}" alt="Disponible sur Cosmics Store" height="36"></a>`;
+  const ok = await copyText(html);
+  e.target.textContent = ok ? 'Badge HTML copié ✓' : 'Copie impossible';
+  setTimeout(() => (e.target.textContent = 'Copier le badge SVG (HTML)'), 2000);
 });
 
 document.getElementById('copy-mcp-config').addEventListener('click', async (e) => {
@@ -1192,10 +1504,118 @@ document.getElementById('builder-download-btn').addEventListener('click', () => 
 
 document.getElementById('exit-custom-store-btn').addEventListener('click', () => {
   state.isCustomPreview = false;
+  state.isSharedHashPreview = false;
+  if (location.hash.startsWith('#store=')) {
+    history.replaceState({}, '', location.pathname + location.search);
+  }
   try {
     localStorage.removeItem(CUSTOM_STORE_KEY);
   } catch {}
   loadData('./data/store.json', { restoreCustom: false });
+});
+
+// Share custom store via compressed #store= URL (zero GitHub account required!)
+async function copyShareableStoreUrl(customStore, btnEl, statusEl) {
+  const payload = buildCompactSharePayload(customStore);
+  const token = await encodeSharedStoreHash(payload);
+  const shareUrl = `${location.origin}${location.pathname}#store=${encodeURIComponent(token)}`;
+  const ok = await copyText(shareUrl);
+  const prev = btnEl.textContent;
+  btnEl.textContent = ok ? 'Lien du store copié ✓' : 'Impossible de copier';
+  if (statusEl) {
+    statusEl.textContent = ok
+      ? `Lien autonome prêt (${shareUrl.length} car.) — envoyez-le sur WhatsApp ou par mail, aucun compte GitHub requis !`
+      : 'Copie bloquée par le navigateur.';
+    statusEl.hidden = false;
+  }
+  setTimeout(() => (btnEl.textContent = prev), 2600);
+}
+
+document.getElementById('builder-share-url-btn')?.addEventListener('click', (e) => {
+  const customStore = buildCustomStoreJson({ portableAssets: false });
+  copyShareableStoreUrl(customStore, e.currentTarget, document.getElementById('builder-share-status'));
+});
+
+document.getElementById('copy-custom-banner-link')?.addEventListener('click', (e) => {
+  if (!state.primaryCatalog) return;
+  copyShareableStoreUrl(state.primaryCatalog, e.currentTarget, null);
+});
+
+// Builder Starter Kits & Accent Swatches
+document.querySelectorAll('.kit-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const kit = BUILDER_KITS[btn.dataset.kit];
+    if (!kit || !state.originalCatalog) return;
+    document.getElementById('builder-store-name').value = kit.name;
+    document.getElementById('builder-tagline').value = kit.tagline;
+    state.builderAccent = kit.accent;
+    document.querySelectorAll('#builder-accent-swatches .swatch').forEach((s) =>
+      s.setAttribute('aria-pressed', String(s.dataset.accent === kit.accent))
+    );
+    state.builderSelectedIds = new Set(
+      kit.ids ? kit.ids : state.originalCatalog.apps.map((a) => a.id)
+    );
+    renderBuilderPicker();
+  });
+});
+
+document.querySelectorAll('#builder-accent-swatches .swatch').forEach((sw) => {
+  sw.addEventListener('click', () => {
+    state.builderAccent = safeColor(sw.dataset.accent, '#247958');
+    document.querySelectorAll('#builder-accent-swatches .swatch').forEach((s) =>
+      s.setAttribute('aria-pressed', String(s === sw))
+    );
+    applyStoreAccent(state.builderAccent);
+  });
+});
+
+// Editorial Collections
+document.querySelectorAll('.collection-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const col = btn.dataset.collection;
+    state.collection = state.collection === col ? null : col;
+    document.querySelectorAll('.collection-pill').forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.collection === state.collection))
+    );
+    renderApps();
+  });
+});
+
+// Theme (Dark/Light) & Language (FR/EN) toggles
+document.getElementById('theme-toggle')?.addEventListener('click', () => {
+  const next = state.theme === 'dark' ? 'light' : 'dark';
+  applyDarkMode(next);
+  applyStoreAccent(state.primaryCatalog?.store?.theme?.accent || state.builderAccent);
+  try {
+    localStorage.setItem(THEME_KEY, next);
+  } catch {}
+});
+
+document.getElementById('lang-toggle')?.addEventListener('click', () => {
+  const next = state.lang === 'fr' ? 'en' : 'fr';
+  applyLang(next);
+  renderAll();
+  try {
+    localStorage.setItem(LANG_KEY, next);
+  } catch {}
+});
+
+// Keyboard shortcuts: "/" or Ctrl+K / Cmd+K focuses search; Escape clears
+document.addEventListener('keydown', (e) => {
+  const tag = document.activeElement?.tagName;
+  const inField = tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable;
+  if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    const input = document.getElementById('search-input');
+    input?.focus();
+    input?.select();
+  } else if (e.key === '/' && !inField && !document.querySelector('dialog[open]')) {
+    e.preventDefault();
+    document.getElementById('search-input')?.focus();
+  } else if (e.key === 'Escape' && document.activeElement?.id === 'search-input') {
+    if (state.query) resetFilters();
+    document.activeElement.blur();
+  }
 });
 
 document.getElementById('custom-store-form').addEventListener('submit', async (e) => {
@@ -1247,9 +1667,25 @@ document.getElementById('dock-clear-btn')?.addEventListener('click', () => {
   renderApps();
 });
 
-// Boot
+// Boot: initialize theme, language, pinned apps, then load catalog
 state.pinnedIds = loadPinnedIds();
 const params = new URLSearchParams(location.search);
+let initTheme = 'light';
+try {
+  initTheme =
+    localStorage.getItem(THEME_KEY) ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+} catch {}
+applyDarkMode(initTheme);
+
+let initLang = params.get('lang') || 'fr';
+if (!params.get('lang')) {
+  try {
+    initLang = localStorage.getItem(LANG_KEY) || 'fr';
+  } catch {}
+}
+applyLang(initLang);
+
 const customCatalogParam = params.get('catalog');
 loadData(customCatalogParam || './data/store.json', { restoreCustom: !customCatalogParam })
   .then(() => {
