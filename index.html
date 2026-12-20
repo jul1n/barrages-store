@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosmics Store — Des webapps gratuites, libres et personnalisables</title>
+  <meta name="description" content="Découvrez, essayez et personnalisez des webapps gratuites et libres pour PC et Mobile. Créez aussi votre propre App Store en 3 minutes.">
+  <meta name="theme-color" content="#247958">
+  <link rel="canonical" href="https://cosmics.fr/">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Cosmics">
+  <meta property="og:title" content="Cosmics Store — Des webapps gratuites, libres et personnalisables">
+  <meta property="og:description" content="Essayez des outils gratuits sans compte sur PC et Mobile, faites-en votre version et créez votre propre App Store en 3 minutes.">
+  <meta property="og:url" content="https://cosmics.fr/">
+  <meta property="og:image" content="https://cosmics.fr/partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cosmics Store — Des webapps gratuites, libres et personnalisables">
+  <meta name="twitter:description" content="Essayez, personnalisez et partagez vos propres webapps gratuites sur PC &amp; Mobile.">
+  <meta name="twitter:image" content="https://cosmics.fr/partage.png">
+  <link rel="preload" href="data/store.json" as="fetch" crossorigin>
+  <link rel="preload" href="https://jul1n.github.io/cosmics-store/assets/screenshots/geodam-pc.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Aller au catalogue</a>
+
+  <!-- Custom store preview banner (hidden unless user previews their own store) -->
+  <div id="custom-preview-banner" class="custom-banner" hidden>
+    <span>✨ Vous prévisualisez votre store personnalisé : <strong id="custom-banner-name"></strong></span>
+    <div class="custom-banner-actions">
+      <button type="button" class="btn-outline-sm" data-open-modal="builder-modal">Modifier</button>
+      <button type="button" class="btn-outline-sm" id="exit-custom-store-btn">Revenir à Cosmics Store</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand" href="#">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span class="brand-text">
+            <strong id="store-name">Cosmics Store</strong>
+            <small id="store-owner-badge">Webapps gratuites, libres &amp; personnalisables</small>
+          </span>
+        </a>
+      </div>
+
+      <label class="search-box">
+        <span class="sr-only">Rechercher une application</span>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Rechercher un outil, un jeu, un usage…" autocomplete="off">
+      </label>
+
+      <nav class="top-actions" aria-label="Outils du store">
+        <button type="button" class="btn-ghost" id="pwa-install-btn" hidden>Installer</button>
+        <button type="button" class="btn-tech-toggle" id="tech-mode-toggle" aria-pressed="false" title="Afficher les options développeurs, hébergement, harnais et MCP">
+          ⚙ <span class="hide-xs">Mode </span>Tech<span class="hide-xs"> &amp; IA</span>
+        </button>
+        <button type="button" class="btn-primary-sm" data-open-modal="builder-modal">Créer mon store</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="store-shell">
+    <aside class="sidebar" aria-label="Catégories et filtres">
+      <div class="sidebar-section">
+        <p class="sidebar-title">Catégories</p>
+        <div id="category-list" class="category-list" role="group" aria-label="Filtrer par catégorie"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-title">Envies &amp; Usages</p>
+        <div class="facet-list" role="group" aria-label="Filtres simples">
+          <button type="button" class="facet-chip" data-facet="forkable" aria-pressed="false">✨ Personnalisable</button>
+          <button type="button" class="facet-chip" data-facet="mobile_optimal" aria-pressed="false">📱 Agréable sur mobile</button>
+          <button type="button" class="facet-chip" data-facet="free_hosting" aria-pressed="false">☁ Publiable gratuitement</button>
+          <button type="button" class="facet-chip" data-facet="local" aria-pressed="false">⚡ Utilisable hors-ligne</button>
+        </div>
+      </div>
+
+      <!-- Tech / Dev / AI section: hidden by default, shown when Mode Tech & IA is toggled ON -->
+      <div class="tech-only-block" data-tech-only hidden>
+        <div class="sidebar-section">
+          <p class="sidebar-title">Hébergement &amp; Harnais</p>
+          <div class="facet-list" role="group" aria-label="Filtres techniques">
+            <button type="button" class="facet-chip" data-facet="github_pages" aria-pressed="false">GitHub Pages</button>
+            <button type="button" class="facet-chip" data-facet="shared_hosting" aria-pressed="false">Espace mutualisé</button>
+            <button type="button" class="facet-chip" data-facet="vps" aria-pressed="false">VPS</button>
+            <button type="button" class="facet-chip" data-facet="lightweight" aria-pressed="false">Empreinte &lt; 150 Ko</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-title">Stores fédérés</p>
+          <div id="federation-list" class="federation-list" role="group" aria-label="Activer ou filtrer des stores fédérés"></div>
+        </div>
+
+        <div class="sidebar-section tech-links-box">
+          <button type="button" class="btn-outline full" data-open-modal="harness-modal">Harnais frugal (mesures)</button>
+          <button type="button" class="btn-outline full" data-open-modal="mcp-modal">Connecter à un LLM (MCP)</button>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <p class="eyebrow">MOI AUSSI JE PEUX LE FAIRE</p>
+        <h3>Créez votre propre App Store gratuit</h3>
+        <p>Choisissez vos apps préférées, ajoutez les vôtres et prévisualisez votre vitrine en 3 minutes — sans coder.</p>
+        <button type="button" class="btn-primary-sm full" data-open-modal="builder-modal">Lancer le créateur</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero-store" aria-labelledby="hero-app-title">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <span class="pill pill-accent">À la une</span>
+            <span class="pill" id="hero-human-pill">Gratuit · Sans compte</span>
+            <span class="pill" id="hero-footprint-pill">Personnalisable</span>
+          </div>
+          <div class="hero-app-head">
+            <div id="hero-icon" class="app-icon app-icon-lg" aria-hidden="true">SL</div>
+            <div>
+              <h1 id="hero-app-title">SlideSlim</h1>
+              <p id="hero-app-tagline" class="hero-tagline">Compressez les images de vos PowerPoint à leur taille utile, 100 % dans le navigateur.</p>
+            </div>
+          </div>
+          <p id="hero-app-desc" class="hero-desc">Allégez vos présentations PPTX sans jamais envoyer vos fichiers sur un serveur. SlideSlim analyse chaque image selon sa taille réelle affichée sur la diapositive et la recompresse localement en quelques secondes.</p>
+          <div class="hero-actions">
+            <a id="hero-open-btn" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">Essayer gratuitement ↗</a>
+            <button id="hero-remix-btn" type="button" class="btn-secondary">✨ Faire ma version</button>
+            <button id="hero-details-btn" type="button" class="btn-outline">Aperçu PC &amp; Mobile</button>
+          </div>
+          <div id="hero-switcher" class="hero-switcher" role="tablist" aria-label="Applications à la une"></div>
+        </div>
+
+        <div class="hero-stage" aria-label="Aperçu réel PC et Mobile">
+          <div class="device-pc">
+            <div class="device-pc-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="hero-pc-url" class="url-bar">jul1n.github.io/SlideSlim/</span>
+              <span class="device-tag">PC</span>
+            </div>
+            <div class="device-pc-screen shot-screen">
+              <img id="hero-pc-img" class="shot-img" src="https://jul1n.github.io/cosmics-store/assets/screenshots/geodam-pc.webp" width="1280" height="800" fetchpriority="high" alt="Capture PC de SlideSlim" loading="eager">
+              <div class="shot-caption">
+                <strong id="hero-pc-title">SlideSlim sur PC</strong>
+                <span id="hero-pc-rating" class="status-dot">Optimal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-mobile">
+            <div class="device-mobile-notch" aria-hidden="true"></div>
+            <div class="device-mobile-screen shot-screen-mobile">
+              <img id="hero-mobile-img" class="shot-img-mobile" src="https://jul1n.github.io/cosmics-store/assets/screenshots/geodam-mobile.webp" width="390" height="844" fetchpriority="high" alt="Capture Mobile de SlideSlim" loading="eager">
+              <div class="shot-caption-mobile">
+                <span class="device-tag">Mobile</span>
+                <span id="hero-mobile-rating" class="status-dot">Bon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics-strip" aria-label="Indicateurs du store">
+        <div class="metric-box">
+          <strong id="stat-apps">—</strong>
+          <span>Webapps prêtes à essayer</span>
+        </div>
+        <div class="metric-box">
+          <strong id="stat-forkable">—</strong>
+          <span>Libres &amp; personnalisables</span>
+        </div>
+        <div class="metric-box">
+          <strong id="stat-ghpages">—</strong>
+          <span>Publiables gratuitement</span>
+        </div>
+        <div class="metric-box">
+          <strong id="stat-fourth-val">0 €</strong>
+          <span id="stat-fourth-label">Sans compte, ni publicité</span>
+        </div>
+      </section>
+
+      <section id="pinned-dock" class="pinned-dock" aria-label="Mon dock d’applications épinglées" hidden>
+        <div class="dock-head">
+          <div>
+            <strong>📌 Mon dock d’apps</strong>
+            <span class="muted small">Lancez vos favorites en 1 clic · Glissez une icône pour réorganiser</span>
+          </div>
+          <button type="button" class="btn-link" id="dock-clear-btn">Vider</button>
+        </div>
+        <div id="dock-items" class="dock-items" role="list"></div>
+      </section>
+
+      <section id="catalog" class="catalog-section" aria-labelledby="catalog-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">CATALOGUE</p>
+            <h2 id="catalog-title">Applications &amp; Webapps</h2>
+          </div>
+          <div class="catalog-controls">
+            <span id="results-count" class="muted" role="status"></span>
+            <button id="reset-filters-btn" type="button" class="btn-link" hidden>Tout afficher</button>
+          </div>
+        </div>
+
+        <div id="apps-grid" class="apps-grid"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <h3>Aucune application ne correspond à ces critères</h3>
+          <p>Essayez d'élargir votre recherche ou de retirer un filtre.</p>
+          <button type="button" class="btn-secondary" id="empty-reset-btn">Afficher tout le store</button>
+        </div>
+      </section>
+
+      <section class="ecosystem-grid" aria-label="Comment s'approprier Cosmics">
+        <article class="eco-card">
+          <p class="eyebrow">01 · UTILISER</p>
+          <h3>Gratuit, sans compte, sur PC &amp; Mobile</h3>
+          <p>Ouvrez un outil directement dans votre navigateur : vos fichiers et vos données restent sur votre appareil, sans inscription ni publicité.</p>
+          <a class="btn-link" href="#catalog">Parcourir les apps ↑</a>
+        </article>
+        <article class="eco-card">
+          <p class="eyebrow">02 · PERSONNALISER</p>
+          <h3>« Moi aussi je peux le faire »</h3>
+          <p>Chaque application libre propose des idées concrètes pour en créer votre propre variante — pour votre classe, votre association ou votre quotidien.</p>
+          <button type="button" class="btn-link" data-open-modal="builder-modal">Créer mon propre store →</button>
+        </article>
+        <article class="eco-card">
+          <p class="eyebrow">03 · ALLER PLUS LOIN</p>
+          <h3>Atelier Développeurs, Hébergement &amp; IA</h3>
+          <p>Envie d’explorer la compatibilité (GitHub Pages, mutualisé, VPS), les mesures de sobriété, les stores fédérés ou la connexion MCP ?</p>
+          <button type="button" class="btn-link" id="eco-enable-tech-btn">Activer le Mode Tech &amp; IA →</button>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>cosmics store ✳</strong>
+        <p class="muted small">Éditeur : Julien · <a href="mailto:information@cosmics.fr">information@cosmics.fr</a> · Hébergement : Oracle France — 6 avenue de Messine, 75008 Paris (<a href="https://www.oracle.com/fr/corporate/contact/" target="_blank" rel="noopener">contact</a>)</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-open-modal="harness-modal">Harnais frugal</button>
+        <button type="button" class="footer-link-btn" data-open-modal="mcp-modal">MCP / IA</button>
+        <a href="data/store.json" target="_blank" rel="noopener">store.json</a>
+        <a href="docs/FEDERATION-PROTOCOL.md" target="_blank" rel="noopener">Protocole fédéré</a>
+        <a href="https://github.com/jul1n/cosmics-store" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Detail Modal -->
+  <dialog id="app-modal" class="modal modal-xl" aria-labelledby="modal-app-name">
+    <div class="modal-header">
+      <div class="modal-app-title">
+        <div id="modal-app-icon" class="app-icon app-icon-lg"></div>
+        <div>
+          <div class="modal-title-row">
+            <h2 id="modal-app-name"></h2>
+            <span id="modal-app-license" class="pill"></span>
+          </div>
+          <p id="modal-app-tagline" class="muted"></p>
+        </div>
+      </div>
+      <button type="button" class="icon-close" data-close-modal aria-label="Fermer">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-cta-bar">
+        <a id="modal-live-link" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">Essayer l'application ↗</a>
+        <a id="modal-scroll-remix" class="btn-secondary" href="#modal-remix-section">✨ Faire ma version</a>
+        <button id="modal-pin-btn" type="button" class="btn-outline" aria-pressed="false">📌 Épingler</button>
+        <button id="modal-share-link" type="button" class="btn-outline">🔗 Partager</button>
+        <a id="modal-repo-link" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer">Code source ↗</a>
+      </div>
+
+      <p id="modal-app-desc" class="modal-desc"></p>
+
+      <!-- PC & Mobile Showcase -->
+      <section class="modal-section">
+        <div class="modal-section-head">
+          <div>
+            <p class="eyebrow">APERÇU PC &amp; MOBILE</p>
+            <h3>Comment l'app s'affiche sur vos écrans</h3>
+          </div>
+          <div class="segmented" role="group" aria-label="Mode d'affichage PC ou Mobile">
+            <button type="button" data-preview-mode="both" aria-pressed="true">PC + Mobile</button>
+            <button type="button" data-preview-mode="pc" aria-pressed="false">PC seul</button>
+            <button type="button" data-preview-mode="mobile" aria-pressed="false">Mobile seul</button>
+          </div>
+        </div>
+
+        <div id="modal-preview-stage" class="modal-preview-stage mode-both">
+          <div class="preview-pane preview-pc">
+            <div class="preview-pane-head">
+              <strong>🖥 Sur PC / Ordinateur</strong>
+              <span id="modal-pc-rating" class="pill"></span>
+            </div>
+            <div class="device-frame-pc">
+              <div class="device-pc-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span id="modal-pc-url" class="url-bar"></span>
+              </div>
+              <div id="modal-pc-viewport" class="viewport-content"></div>
+            </div>
+            <ul id="modal-pc-highlights" class="check-list"></ul>
+          </div>
+
+          <div class="preview-pane preview-mobile">
+            <div class="preview-pane-head">
+              <strong>📱 Sur Mobile</strong>
+              <span id="modal-mobile-rating" class="pill"></span>
+            </div>
+            <div class="device-frame-mobile">
+              <div class="device-mobile-notch"></div>
+              <div id="modal-mobile-viewport" class="viewport-content mobile-vp"></div>
+            </div>
+            <ul id="modal-mobile-highlights" class="check-list"></ul>
+          </div>
+        </div>
+
+        <div class="live-preview-bar">
+          <button id="toggle-live-iframe" type="button" class="btn-outline">Tester en direct ici (aperçu interactif)</button>
+          <span class="muted small">Chargé uniquement à la demande pour garder la page ultra-rapide.</span>
+        </div>
+        <p id="live-iframe-hint" class="iframe-hint muted small" hidden>
+          Si l’aperçu reste vide, cette application refuse l’affichage intégré par sécurité — utilisez le bouton <strong>Essayer l’application ↗</strong> ci-dessus.
+        </p>
+      </section>
+
+      <!-- "Faire ma version" Guided Remix Section -->
+      <section id="modal-remix-section" class="modal-section remix-spotlight">
+        <p class="eyebrow">MOI AUSSI JE PEUX LE FAIRE</p>
+        <h3>Adapter cette application à votre besoin</h3>
+        <p id="modal-customize-tip" class="remix-tip"></p>
+        <p class="remix-sub">Exemples simples pour commencer :</p>
+        <ul id="modal-good-for" class="check-list"></ul>
+        <div id="modal-hosting-human-note" class="human-hosting-note"></div>
+        <div class="modal-cta-bar" style="margin-top:16px">
+          <button id="modal-copy-prompt" type="button" class="btn-primary">✨ Copier un prompt IA pour la personnaliser</button>
+          <a id="modal-fork-link" class="btn-secondary" href="#" target="_blank" rel="noopener">Dupliquer sur GitHub (gratuit) ↗</a>
+          <button id="modal-add-to-my-store" type="button" class="btn-outline">+ Ajouter à mon store</button>
+        </div>
+      </section>
+
+      <!-- Technical details (collapsed by default in human mode, open in Tech mode) -->
+      <details id="modal-tech-details" class="tech-details">
+        <summary>⚙ Détails techniques : hébergement (GitHub Pages, mutualisé, VPS), sobriété &amp; sécurité</summary>
+        <div class="tech-details-body">
+          <h4>Compatibilité d'hébergement</h4>
+          <div id="modal-hosting-grid" class="hosting-grid"></div>
+
+          <h4 style="margin-top:20px">Harnais de sobriété &amp; sécurité</h4>
+          <div id="modal-harness-metrics" class="harness-metrics"></div>
+          <div id="modal-security-tags" class="tag-row"></div>
+
+          <div class="modal-cta-bar" style="margin-top:16px">
+            <button id="modal-copy-json" type="button" class="btn-outline">Copier la fiche JSON</button>
+            <div id="modal-stack-tags" class="tag-row"></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </dialog>
+
+  <!-- Visual Store Builder Modal ("Mon Store en 3 minutes") -->
+  <dialog id="builder-modal" class="modal modal-xl" aria-labelledby="builder-modal-title">
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">MOI AUSSI JE PEUX LE FAIRE</p>
+        <h2 id="builder-modal-title">Créez votre propre App Store en 3 minutes</h2>
+      </div>
+      <button type="button" class="icon-close" data-close-modal aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="muted" style="margin:0">Composez votre vitrine d'applications préférées — sans écrire une ligne de code ni de JSON. Vous pouvez la prévisualiser immédiatement ici, puis la publier gratuitement sur GitHub Pages.</p>
+
+      <div class="builder-grid">
+        <div class="builder-panel">
+          <h4>1. Donnez un nom à votre store</h4>
+          <label class="field">
+            <span>Nom du store</span>
+            <input id="builder-store-name" type="text" placeholder="Ex : Les outils de Marie, Le Store du Lycée…">
+          </label>
+          <label class="field">
+            <span>Votre prénom ou collectif</span>
+            <input id="builder-owner-name" type="text" placeholder="Ex : Marie, Association X…">
+          </label>
+          <label class="field">
+            <span>Courte description</span>
+            <input id="builder-tagline" type="text" placeholder="Ex : Mes outils gratuits et libres du quotidien.">
+          </label>
+
+          <h4 style="margin-top:18px">3. Ajouter une de vos propres apps (optionnel)</h4>
+          <div class="add-custom-app-box">
+            <input id="builder-new-name" type="text" placeholder="Nom de votre app (ex : Mon Quiz)">
+            <input id="builder-new-url" type="url" placeholder="Lien web (https://…)">
+            <input id="builder-new-tagline" type="text" placeholder="À quoi sert-elle en 1 phrase ?">
+            <button type="button" class="btn-outline" id="builder-add-app-btn">+ Ajouter cette app à ma sélection</button>
+            <p id="builder-add-error" class="field-error" role="alert" hidden></p>
+          </div>
+          <ul id="builder-custom-apps-list" class="custom-apps-list"></ul>
+        </div>
+
+        <div class="builder-panel">
+          <div class="builder-panel-head">
+            <h4>2. Cochez les apps Cosmics à reprendre</h4>
+            <span id="builder-selected-count" class="pill pill-accent">5 sélectionnées</span>
+          </div>
+          <div id="builder-apps-picker" class="builder-picker"></div>
+        </div>
+      </div>
+
+      <div class="builder-footer-bar">
+        <button type="button" class="btn-primary" id="builder-preview-btn">✨ Prévisualiser mon store maintenant</button>
+        <button type="button" class="btn-secondary" id="builder-download-btn">Télécharger mon store.json</button>
+        <a class="btn-outline" href="https://github.com/jul1n/cosmics-store/generate" target="_blank" rel="noopener noreferrer">Publier gratuitement sur GitHub Pages ↗</a>
+      </div>
+
+      <details class="tech-details">
+        <summary>📖 Comment mettre votre store en ligne gratuitement en 3 étapes</summary>
+        <div class="tech-details-body">
+          <ol class="publish-steps">
+            <li>Cliquez sur <strong>Télécharger mon store.json</strong> ci-dessus.</li>
+            <li>Cliquez sur <strong>Publier gratuitement sur GitHub Pages ↗</strong> pour dupliquer le modèle dans votre compte GitHub.</li>
+            <li>Dans votre nouveau dépôt, remplacez le fichier <code>data/store.json</code> par le vôtre puis activez <em>Settings → Pages → Branch: main</em>. Votre store est en ligne !</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="tech-details">
+        <summary>🔗 Avancé : fédérer un store distant par URL (protocole cosmics-store/1.0)</summary>
+        <div class="tech-details-body">
+          <p class="muted small">Collez l'URL publique d'un fichier <code>store.json</code> pour fusionner ses applications dans Cosmics Store (sans exécuter aucun script distant) :</p>
+          <form id="custom-store-form" class="inline-form">
+            <input id="custom-store-url" type="url" placeholder="https://utilisateur.github.io/mon-store/data/store.json" required>
+            <button type="submit" class="btn-primary-sm">Fédérer ce store</button>
+          </form>
+          <p id="custom-store-status" class="muted small"></p>
+        </div>
+      </details>
+    </div>
+  </dialog>
+
+  <!-- Shared Harness Modal -->
+  <dialog id="harness-modal" class="modal" aria-labelledby="harness-modal-title">
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">HARNAIS PARTAGÉ</p>
+        <h2 id="harness-modal-title">Cosmics Frugal Web Harness</h2>
+      </div>
+      <button type="button" class="icon-close" data-close-modal aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body" id="harness-modal-body"></div>
+  </dialog>
+
+  <!-- MCP / LLM Access Modal -->
+  <dialog id="mcp-modal" class="modal" aria-labelledby="mcp-modal-title">
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">IA &amp; MODEL CONTEXT PROTOCOL</p>
+        <h2 id="mcp-modal-title">Connecter Cosmics Store à un LLM via MCP</h2>
+      </div>
+      <button type="button" class="icon-close" data-close-modal aria-label="Fermer">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Cosmics Store expose son catalogue et son harnais à deux niveaux pour les agents IA :</p>
+      <ul class="check-list">
+        <li><strong>Découverte statique (GitHub Pages)</strong> : <a href="llms.txt" target="_blank" rel="noopener"><code>llms.txt</code></a> et <a href="data/store.json" target="_blank" rel="noopener"><code>data/store.json</code></a> directement lisibles par tout LLM web.</li>
+        <li><strong>Serveur MCP local / distant</strong> : <code>mcp/server.mjs</code> (Node.js sans dépendance) expose les outils <code>list_apps</code>, <code>get_app_details</code>, <code>list_federated_stores</code>, <code>get_harness</code> et <code>scaffold_app_entry</code>.</li>
+      </ul>
+      <h4>Exemple de configuration client MCP (Claude Desktop, Antigravity, Cursor)</h4>
+      <pre class="code-block"><code>{
+  "mcpServers": {
+    "cosmics-store": {
+      "command": "node",
+      "args": ["chemin/vers/cosmics-store/mcp/server.mjs"]
+    }
+  }
+}</code></pre>
+      <div class="modal-cta-bar">
+        <button type="button" class="btn-secondary" id="copy-mcp-config">Copier la configuration MCP</button>
+        <a class="btn-outline" href="llms.txt" target="_blank" rel="noopener">Voir llms.txt ↗</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

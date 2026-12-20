@@ -1,0 +1,90 @@
+{
+  "name": "Cosmics Frugal Web Harness",
+  "version": "1.0.0-draft",
+  "license": "MIT",
+  "summary": "Un harnais de développement partagé pour concevoir, auditer et déployer des webapps open-source légères, rapides, sécurisées et compatibles PC + Mobile.",
+  "pillars": [
+    {
+      "id": "footprint",
+      "title": "Empreinte & Taille réduites",
+      "budget": "< 150 Ko gzip pour le cœur (idéalement < 50 Ko en Vanilla)",
+      "checks": [
+        "Privilégier HTML/CSS/JS natifs avant d'ajouter un framework",
+        "Images vectorielles SVG ou WebP/AVIF dimensionnées à l'affichage",
+        "Polices système par défaut ou polices auto-hébergées en WOFF2"
+      ]
+    },
+    {
+      "id": "speed",
+      "title": "Vitesse & Fluidité",
+      "budget": "First Contentful Paint < 1.0s · Score Lighthouse Performance ≥ 95",
+      "checks": [
+        "Aucun script bloquant le rendu (defer / type=module)",
+        "Zéro requête réseau bloquante au démarrage",
+        "Pagination ou filtrage instantané côté client pour les catalogues < 500 entrées"
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Sobriété des dépendances",
+      "budget": "0 dépendance runtime recommandée (ou ≤ 3 dépendances auditées)",
+      "checks": [
+        "Aucun CDN tiers non contrôlé (auto-hébergement des actifs)",
+        "Lockfile reproductible si build étape nécessaire",
+        "Code lisible et modifiable directement après un fork GitHub"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Sécurité & Confidentialité",
+      "budget": "Local-first · Zéro tracker · Zéro secret dans le dépôt",
+      "checks": [
+        "Traitement dans le navigateur par défaut (sans compte obligatoire)",
+        "En-têtes CSP stricts recommandés et rel=\"noopener\" sur liens externes",
+        "Protection contre la fuite de clés API (secret scanning GitHub activé)",
+        "Export / import JSON des données utilisateur pour la portabilité"
+      ]
+    },
+    {
+      "id": "responsive",
+      "title": "Dual-First : PC & Mobile",
+      "budget": "Zéro débordement horizontal de 360px à 1920px",
+      "checks": [
+        "Cibles tactiles ≥ 44×44 px sur mobile",
+        "Raccourcis clavier et densité d'information optimisée sur PC",
+        "Support prefers-reduced-motion et contraste WCAG AA",
+        "Installation PWA harmonisée sur Android/iOS via docs/pwa-install-snippet.js (?install=1)"
+      ]
+    }
+  ],
+  "hostingTargets": [
+    {
+      "id": "github_pages",
+      "label": "GitHub Pages",
+      "cost": "Gratuit",
+      "requirements": "HTML/CSS/JS statique (ou export statique via GitHub Actions)",
+      "bestFor": "Webapps client-side, jeux, outils sans backend, stores personnels"
+    },
+    {
+      "id": "shared_hosting",
+      "label": "Espace mutualisé",
+      "cost": "Très faible (2–5 €/mois)",
+      "requirements": "Fichiers statiques ou PHP + SQLite (sans besoin de Docker/Node)",
+      "bestFor": "Formulaires, galeries, bibliothèques personnelles auto-hébergées"
+    },
+    {
+      "id": "vps",
+      "label": "VPS / Auto-hébergement",
+      "cost": "Variable",
+      "requirements": "Nginx/Caddy, Node/Python/PHP, Docker optionnel",
+      "bestFor": "Services temps réel, APIs privées, domaine personnalisé multi-apps"
+    },
+    {
+      "id": "local",
+      "label": "Local / Hors-ligne",
+      "cost": "Gratuit",
+      "requirements": "Navigateur moderne, PWA ou serveur local simple",
+      "bestFor": "Confidentialité maximale, ateliers sans internet, mobilité"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cosmics.fr/schemas/cosmics-store-1.0.schema.json",
+  "title": "Cosmics Open Store Federation Protocol (v1.0)",
+  "description": "Schéma standard pour publier un app store statique de webapps open-source compatible PC & Mobile, fédérable sans serveur central et lisible par les LLM via MCP.",
+  "type": "object",
+  "required": ["protocolVersion", "store", "categories", "apps"],
+  "properties": {
+    "protocolVersion": {
+      "type": "string",
+      "const": "cosmics-store/1.0"
+    },
+    "store": {
+      "type": "object",
+      "required": ["id", "name", "owner"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 2 },
+        "tagline": { "type": "string" },
+        "owner": {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string" },
+            "github": { "type": "string", "format": "uri" },
+            "contact": { "type": "string" },
+            "site": { "type": "string", "format": "uri" }
+          }
+        },
+        "harnessUrl": { "type": "string" },
+        "llmsTxtUrl": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "federation": {
+      "type": "object",
+      "description": "Déclaration des stores pairs recommandés (découverte décentralisée).",
+      "properties": {
+        "discoverable": { "type": "boolean", "default": true },
+        "wellKnownPath": { "type": "string", "default": "/.well-known/cosmics-store.json" },
+        "peers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "catalogUrl"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "catalogUrl": { "type": "string" },
+              "owner": { "type": "string" },
+              "focus": { "type": "string" },
+              "trust": { "type": "string", "enum": ["verified", "community", "sandbox"] }
+            }
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "icon": { "type": "string" }
+        }
+      }
+    },
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "tagline", "category", "liveUrl", "repoUrl", "devices", "hosting", "harness"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "tagline": { "type": "string" },
+          "description": { "type": "string" },
+          "category": { "type": "string" },
+          "liveUrl": { "type": "string", "format": "uri" },
+          "repoUrl": { "type": "string", "format": "uri" },
+          "license": { "type": "string" },
+          "openSource": { "type": "boolean" },
+          "forkable": { "type": "boolean" },
+          "screenshots": {
+            "type": "object",
+            "properties": {
+              "pc": { "type": "string" },
+              "mobile": { "type": "string" },
+              "capturedAt": { "type": "string" }
+            }
+          },
+          "devices": {
+            "type": "object",
+            "required": ["pc", "mobile"]
+          },
+          "hosting": {
+            "type": "object",
+            "required": ["github_pages", "shared_hosting", "vps", "local"]
+          },
+          "harness": {
+            "type": "object",
+            "required": ["footprint", "estimatedSizeKb", "speed", "privacy"]
+          }
+        }
+      }
+    }
+  }
+}

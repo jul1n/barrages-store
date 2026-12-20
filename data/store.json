@@ -1,0 +1,429 @@
+{
+  "$schema": "https://jul1n.github.io/cosmics-store/data/store.schema.json",
+  "protocolVersion": "cosmics-store/1.0",
+  "store": {
+    "id": "barrages-cfbr",
+    "name": "Store Barrages & Hydraulique",
+    "tagline": "Sélection thématique fédérée d’outils, jeux pédagogiques et concours autour des barrages.",
+    "owner": {
+      "name": "Julien · Thématique Barrages",
+      "github": "https://github.com/jul1n/barrages-store",
+      "site": "https://jul1n.github.io/barrages-store/"
+    },
+    "updatedAt": "2026-12-20"
+  },
+  "federation": {
+    "discoverable": true,
+    "wellKnownPath": "/.well-known/cosmics-store.json",
+    "peers": [
+      {
+        "id": "cosmics-jul1n",
+        "name": "Cosmics Store",
+        "catalogUrl": "https://jul1n.github.io/cosmics-store/data/store.json",
+        "owner": "Julien",
+        "focus": "Store généraliste Cosmics",
+        "trust": "verified"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "all",
+      "label": "Tout découvrir",
+      "icon": "✦"
+    },
+    {
+      "id": "jeux",
+      "label": "Jeux & Pédagogie",
+      "icon": "◈"
+    },
+    {
+      "id": "outils",
+      "label": "Outils & Concours",
+      "icon": "⚙"
+    }
+  ],
+  "apps": [
+    {
+      "id": "geodam",
+      "name": "GéoDam",
+      "tagline": "Une photo, des indices et une carte pour retrouver les grands barrages du monde.",
+      "description": "Jeu géographique pédagogique autour des barrages hydroélectriques et hydrauliques. Observez le paysage, débloquez des indices techniques et placez votre épingle sur la carte interactive Leaflet. Les scores sont conservés localement.",
+      "category": "jeux",
+      "featured": true,
+      "featuredRank": 3,
+      "accent": "#2563eb",
+      "iconBg": "#dcebff",
+      "iconGlyph": "GD",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/GeoDam/",
+      "presentationUrl": "https://jul1n.github.io/GeoDam/presentation.html",
+      "repoUrl": "https://github.com/jul1n/GeoDam",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "JavaScript Vanilla",
+        "Leaflet",
+        "OpenStreetMap"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Affichage split-screen photo haute résolution + carte Leaflet",
+            "Raccourcis souris pour zoomer et valider rapidement",
+            "Idéal en classe ou en projection collective"
+          ],
+          "previewNotes": "Grande photo panoramique à gauche, carte interactive et panneau d'indices à droite."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Pinch-to-zoom fluide sur la carte tactile",
+            "Bascule instantanée photo / carte en plein écran",
+            "Parties rapides de 2 minutes dans les transports"
+          ],
+          "previewNotes": "Carte tactile en bas, photo et indices accessibles au pouce."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Déployé en natif sur GitHub Pages."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "HTML/CSS/JS pur, aucun serveur requis."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fichiers statiques simples."
+        },
+        "local": {
+          "compatible": true,
+          "level": "partiel",
+          "note": "Nécessite accès réseau pour les tuiles cartographiques."
+        }
+      },
+      "harness": {
+        "profile": "vanilla-light",
+        "footprint": "Très faible",
+        "estimatedSizeKb": 95,
+        "dependencies": "1 dépendance (Leaflet)",
+        "speed": "Très rapide (< 0.8s)",
+        "privacy": "Scores stockés en localStorage · Sans compte",
+        "security": [
+          "Zero backend",
+          "Tuiles cartographiques publiques",
+          "Code lisible sans build complexe"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 4248.3,
+          "pcRequests": 21,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Ajouter de nouveaux barrages (photos libres + coordonnées)",
+          "Créer des packs thématiques (ponts, phares, montagnes)"
+        ],
+        "customizeTip": "Forkez le dépôt et remplacez le jeu de données JSON pour créer votre propre jeu géo en 10 minutes."
+      },
+      "screenshots": {
+        "pc": "https://jul1n.github.io/cosmics-store/assets/screenshots/geodam-pc.webp",
+        "mobile": "https://jul1n.github.io/cosmics-store/assets/screenshots/geodam-mobile.webp",
+        "capturedAt": "2026-12-19"
+      },
+      "iconUrl": "https://jul1n.github.io/cosmics-store/assets/icons/geodam.png"
+    },
+    {
+      "id": "7familles",
+      "name": "7 Familles des Barrages",
+      "tagline": "42 cartes illustrées, récits audio, quiz et version imprimable pour apprendre en jouant.",
+      "description": "Un jeu pédagogique complet destiné aux curieux petits et grands : découvrez les différents types de barrages, leurs usages et leur fonctionnement grâce à 42 cartes illustrées, des narrations audio et un mode quiz.",
+      "category": "jeux",
+      "featured": true,
+      "accent": "#3f7d20",
+      "iconBg": "#e5f5cf",
+      "iconGlyph": "7F",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/7familles/",
+      "presentationUrl": "https://jul1n.github.io/7familles/presentation.html",
+      "repoUrl": "https://github.com/jul1n/7familles",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "TypeScript",
+        "Next.js (export statique)",
+        "Audio"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Exploration fluide des 7 familles et 42 fiches",
+            "Génération et impression directe du jeu de cartes",
+            "Mode quiz idéal sur grand écran"
+          ],
+          "previewNotes": "Grille de cartes illustrées, lecteur audio intégré et export PDF/impression."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Cartes feuilletables au doigt",
+            "Écoute des récits audio façon audioguide",
+            "Quiz rapide sur smartphone ou tablette"
+          ],
+          "previewNotes": "Vue carte plein écran avec bouton audio et navigation par famille."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Export statique Next.js sur GitHub Pages."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Compatible après export statique."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Servi en statique ou via Node."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Build statique consultable localement."
+        }
+      },
+      "harness": {
+        "profile": "static-framework-export",
+        "footprint": "Modérée",
+        "estimatedSizeKb": 480,
+        "dependencies": "Next.js (compilé en statique)",
+        "speed": "Rapide (~1.3s)",
+        "privacy": "Sans compte · Aucune donnée personnelle",
+        "security": [
+          "Export 100 % statique",
+          "Pas de backend exposé"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 3423.7,
+          "pcRequests": 60,
+          "thirdPartyHostCount": 0,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Enrichir les fiches pédagogiques",
+          "Créer un autre jeu des 7 familles thématique"
+        ],
+        "customizeTip": "Réutilisez le moteur de cartes pour n'importe quel sujet éducatif (planètes, arbres, métiers...)."
+      },
+      "screenshots": {
+        "pc": "https://jul1n.github.io/cosmics-store/assets/screenshots/7familles-pc.webp",
+        "mobile": "https://jul1n.github.io/cosmics-store/assets/screenshots/7familles-mobile.webp",
+        "capturedAt": "2026-12-19"
+      },
+      "iconUrl": "https://jul1n.github.io/cosmics-store/assets/icons/7familles.png"
+    },
+    {
+      "id": "concours-photo-cfbr",
+      "name": "Concours Photo CFBR",
+      "tagline": "Plateforme légère de dépôt et galerie pour concours photo, en PHP et SQLite.",
+      "description": "Application web complète et sobre pour organiser un concours photo : formulaire de candidature, dépôt sécurisé, traitement automatique des images et galerie de consultation.",
+      "category": "outils",
+      "featured": true,
+      "accent": "#b45309",
+      "iconBg": "#fef3c7",
+      "iconGlyph": "CF",
+      "appType": "webapp",
+      "liveUrl": "https://houss.in/Cfbr/",
+      "presentationUrl": "https://houss.in/Cfbr/",
+      "repoUrl": "https://github.com/jul1n/concours-photo-cfbr",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "PHP",
+        "SQLite",
+        "HTML/CSS"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Upload confortable de photos haute définition",
+            "Galerie grand format pour le jury et le public"
+          ],
+          "previewNotes": "Galerie en grille et formulaire structuré de dépôt."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "bon",
+          "highlights": [
+            "Envoi direct depuis la photothèque du téléphone",
+            "Consultation légère de la galerie"
+          ],
+          "previewNotes": "Formulaire vertical compatible mobile."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": false,
+          "level": "incompatible",
+          "note": "Requiert PHP et écriture SQLite côté serveur."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Idéal sur n'importe quel hébergement mutualisé PHP (sans MySQL)."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Déploiement trivial avec PHP-FPM ou Apache."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Lançable via `php -S localhost:8080`."
+        }
+      },
+      "harness": {
+        "profile": "php-sqlite-frugal",
+        "footprint": "Très faible",
+        "estimatedSizeKb": 65,
+        "dependencies": "PHP + SQLite natifs (zéro framework lourd)",
+        "speed": "Très rapide (< 0.6s)",
+        "privacy": "Auto-hébergé · Aucun cloud tiers",
+        "security": [
+          "Base SQLite fichier unique",
+          "Zéro dépendance npm/composer lourde"
+        ],
+        "measured": {
+          "capturedAt": "2026-12-19",
+          "pcTransferredKb": 4918.8,
+          "pcRequests": 19,
+          "thirdPartyHostCount": 4,
+          "mobileOverflowPx": 0,
+          "httpStatus": 200
+        }
+      },
+      "contribute": {
+        "goodFor": [
+          "Harmoniser dates et formats acceptés dans la config",
+          "Ajouter un module de vote jury"
+        ],
+        "customizeTip": "Un excellent modèle open-source pour tout concours photo associatif sur un petit hébergement mutualisé."
+      },
+      "screenshots": {
+        "pc": "https://jul1n.github.io/cosmics-store/assets/screenshots/concours-photo-cfbr-pc.webp",
+        "mobile": "https://jul1n.github.io/cosmics-store/assets/screenshots/concours-photo-cfbr-mobile.webp",
+        "capturedAt": "2026-12-19"
+      },
+      "iconUrl": "https://jul1n.github.io/cosmics-store/assets/icons/concours-photo-cfbr.ico"
+    },
+    {
+      "id": "atelier-hydraulique-cfbr",
+      "name": "Atelier Hydraulique · Kit Remix",
+      "tagline": "Modèle open-source pour créer un quiz ou une carte des ouvrages hydrauliques de votre vallée.",
+      "description": "Exemple de store fédéré thématique Barrages & Hydraulique : combinez GéoDam et 7 Familles pour animer un atelier scolaire, une conférence CFBR ou une visite de barrage.",
+      "category": "jeux",
+      "featured": false,
+      "accent": "#1e40af",
+      "iconBg": "#dbeafe",
+      "iconGlyph": "AH",
+      "appType": "webapp",
+      "liveUrl": "https://jul1n.github.io/GeoDam/",
+      "repoUrl": "https://github.com/jul1n/GeoDam",
+      "license": "Open Source",
+      "openSource": true,
+      "forkable": true,
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Leaflet"
+      ],
+      "devices": {
+        "pc": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Projection vidéoprojecteur en atelier"
+          ],
+          "previewNotes": "Mode atelier collectif."
+        },
+        "mobile": {
+          "supported": true,
+          "rating": "optimal",
+          "highlights": [
+            "Participation individuelle sur smartphone"
+          ],
+          "previewNotes": "Quiz tactile rapide."
+        }
+      },
+      "hosting": {
+        "github_pages": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Déployable par simple fork GitHub Pages."
+        },
+        "shared_hosting": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Statique pur."
+        },
+        "vps": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Compatible VPS."
+        },
+        "local": {
+          "compatible": true,
+          "level": "natif",
+          "note": "Fonctionne hors-ligne en visite de site."
+        }
+      },
+      "harness": {
+        "footprint": "Très faible",
+        "estimatedSizeKb": 95,
+        "dependencies": "Leaflet",
+        "speed": "Instantané (< 0.8s)",
+        "privacy": "Sans compte · Local-first",
+        "security": [
+          "Zéro tracker",
+          "Zéro serveur"
+        ]
+      },
+      "contribute": {
+        "goodFor": [
+          "Ajouter les barrages de votre bassin versant",
+          "Traduire les fiches techniques"
+        ],
+        "customizeTip": "Forkez GeoDam et remplacez le fichier JSON des ouvrages par vos propres coordonnées GPS et photos."
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "protocolVersion": "cosmics-store/1.0",
+  "storeId": "barrages-cfbr",
+  "name": "Store Barrages & Hydraulique",
+  "catalogUrl": "https://jul1n.github.io/barrages-store/data/store.json",
+  "schemaUrl": "https://jul1n.github.io/cosmics-store/data/store.schema.json"
+}

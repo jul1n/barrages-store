@@ -1,0 +1,19 @@
+{
+  "name": "Cosmics Store — Webapps Open Source",
+  "short_name": "Cosmics",
+  "description": "App Store open-source de webapps légères compatibles PC et Mobile, relié à GitHub, GitHub Pages et MCP.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f0",
+  "theme_color": "#247958",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
