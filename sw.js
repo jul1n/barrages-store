@@ -1,4 +1,5 @@
-const CACHE = 'cosmics-store-v8';
+const PREFIX = 'barrages-store-';
+const CACHE = `${PREFIX}v1`;
 const CORE = ['./', './index.html', './style.css', './app.js', './data/store.json', './data/harness.json'];
 
 self.addEventListener('install', (e) => {
@@ -7,7 +8,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
 });
 

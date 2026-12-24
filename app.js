@@ -21,9 +21,21 @@ const state = {
   isSharedHashPreview: false,
 };
 
-const PINNED_APPS_KEY = 'cosmics-pinned-apps-v1';
-const THEME_KEY = 'cosmics-theme-v1';
-const LANG_KEY = 'cosmics-lang-v1';
+const PINNED_APPS_KEY = 'barrages-pinned-apps-v1';
+const THEME_KEY = 'barrages-theme-v1';
+const LANG_KEY = 'barrages-lang-v1';
+const CUSTOM_STORE_KEY = 'barrages-custom-store-v1';
+
+// Ces clés étaient communes avec cosmics-store, publié à la même adresse : on copie les anciens choix une seule fois.
+try {
+  if (!localStorage.getItem('barrages-keys-copied')) {
+    for (const key of [PINNED_APPS_KEY, THEME_KEY, LANG_KEY, CUSTOM_STORE_KEY]) {
+      const old = localStorage.getItem(key.replace('barrages-', 'cosmics-'));
+      if (old !== null && localStorage.getItem(key) === null) localStorage.setItem(key, old);
+    }
+    localStorage.setItem('barrages-keys-copied', '1');
+  }
+} catch {}
 
 const COLLECTIONS = {
   atelier: ['geodam', '7familles', 'energenie6p', 'oracle-demo'],
@@ -427,7 +439,6 @@ const RATING_LABELS = {
 };
 
 const CANONICAL_STORE_BASE = 'https://jul1n.github.io/cosmics-store/';
-const CUSTOM_STORE_KEY = 'cosmics-custom-store-v1';
 
 const normalize = (str) =>
   String(str || '')
@@ -1106,7 +1117,7 @@ function openAppModal(app, focusRemix = false) {
       return `
         <div class="hosting-card ${cls}">
           <div class="hosting-card-head">
-            <strong>${HOSTING_LABELS[key] || key}</strong>
+            <strong>${escapeHtml(HOSTING_LABELS[key] || key)}</strong>
             <span class="pill">${badge}</span>
           </div>
           <p>${escapeHtml(info.note)}</p>
