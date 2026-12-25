@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un vrai barrage à ouvrir en deux · Store Barrages &amp; Hydraulique</title>
+<meta name="description" content="Le barrage Hoover en 3D, à la vraie échelle : remontez 91 ans de niveau du lac Mead, coupez l’ouvrage en deux, reprenez les commandes de la crue de 1983. Puis explorez les applications du catalogue.">
+<meta name="theme-color" content="#eceeea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://jul1n.github.io/barrages-store/decouvrir/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Un vrai barrage à ouvrir en deux">
+<meta property="og:description" content="Le barrage Hoover en 3D, avec son vrai relief et 91 ans de mesures. Une visite du Store Barrages & Hydraulique.">
+<meta property="og:url" content="https://jul1n.github.io/barrages-store/decouvrir/">
+<meta property="og:image" content="https://jul1n.github.io/barrages-store/decouvrir/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add("js-oui");try{if(localStorage.getItem("barrages-store-decouvrir-theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<script src="page.js" type="module"></script>
+</head>
+<body>
+<a class="saut" href="#applications">Aller aux applications</a>
+<header>
+  <a class="marque" href="../"><img src="favicon.svg" alt="" width="30" height="30">Store Barrages</a>
+  <nav aria-label="Navigation principale"><a href="#applications">Les applications</a><button type="button" id="theme" class="js" hidden>Thème sombre</button></nav>
+</header>
+<main>
+<div class="piste">
+  <div class="plateau">
+    <div class="scene" id="scene"><img class="repli" src="reel/2026-04-tours.webp" width="1100" height="733" alt="Le barrage Hoover et ses tours de prise d’eau vus du lac Mead, en avril 2026"></div>
+    <div class="ancres" aria-hidden="true">
+      <span data-ancre="niveau" class="niveau"></span><span data-ancre="hauteur">221 m</span><span data-ancre="base">201 m</span><span data-ancre="crete">13,7 m</span><span data-ancre="pied">Ancien lit du fleuve</span><span data-ancre="tour">Tours de prise d’eau</span><span data-ancre="usine">Usine</span>
+    </div>
+    <div class="tourner js" id="tourner" role="group" aria-label="Tourner la maquette" hidden><button type="button" id="gauche" aria-label="Tourner vers la gauche">←</button><button type="button" id="droite" aria-label="Tourner vers la droite">→</button></div>
+  </div>
+
+  <section class="etape accueil" data-vue="accueil">
+    <div class="titre">
+      <h1>Ouvrez un vrai barrage en deux.</h1>
+      <p>Voici Hoover, avec son vrai relief et son vrai lac. Une visite offerte par le <a href="../">Store Barrages &amp; Hydraulique</a>, un catalogue d’applications gratuites.</p>
+      <p id="sans3d" hidden><strong>Votre navigateur n’affiche pas la 3D.</strong> Les photos, les mesures et les calculs restent là.</p>
+    </div>
+    <figure class="temoin js" id="temoin" hidden><img src="reel/1935-05-face-amont.webp" data-nom="1935-05-face-amont" width="760" height="608" alt="Le barrage Hoover photographié le 22 mai 1935"><figcaption>Photo du 22 mai 1935</figcaption></figure>
+    <div class="frise js" hidden>
+      <div class="cadran"><p><strong id="date"></strong> <span>Lac à <b id="h-niveau"></b> m, soit <b id="h-crete"></b> m sous la crête</span></p>
+        <div class="actions"><button type="button" class="fort" id="rejouer">Rejouer les 91 ans</button><button type="button" data-mois="582">1983<span>, le plus haut</span></button><button type="button" data-mois="1101">2026<span>, le plus bas</span></button></div></div>
+      <div class="courbe"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path id="f-aire"/><path id="f-ligne"/></svg><i id="curseur"></i><input type="range" id="mois" aria-label="Date, de 1935 à 2026" step="1"></div>
+      <p class="annees" aria-hidden="true"><span>1935</span><span>Tirez sur la courbe</span><span>2026</span></p>
+    </div>
+  </section>
+
+  <section class="etape" data-vue="fouille"><div class="volet">
+    <figure><img src="reel/1933-04-fouille.webp" loading="lazy" width="760" height="527" alt="Pelles et camions au fond du canyon, dans la fouille des fondations"><figcaption>14 avril 1933. Archives nationales américaines.</figcaption></figure>
+    <h2>D’abord, retirer le fleuve</h2>
+    <p>En avril 1933, le Colorado passe par des tunnels creusés dans la roche. Au fond du canyon, on dégage le rocher où poser l’ouvrage.</p>
+  </div></section>
+  <section class="etape" data-vue="colonnes"><div class="volet">
+    <figure><img src="reel/1934-02-colonnes.webp" loading="lazy" width="760" height="608" alt="Le barrage en construction, fait de hautes colonnes de béton de hauteurs inégales"><figcaption>24 février 1934. Bureau of Reclamation.</figcaption></figure>
+    <h2>Des colonnes, pas un bloc</h2>
+    <p>Coulé d’une traite, le béton aurait mis 125 ans à refroidir. On monte donc des colonnes de 15 m de côté au plus, par couches de 1,5 m. Faites défiler : elles poussent.</p>
+  </div></section>
+  <section class="etape" data-vue="remplir"><div class="volet">
+    <figure><img src="reel/1935-05-face-amont.webp" loading="lazy" width="760" height="608" alt="La face amont du barrage et ses quatre tours, avant la montée du lac"><figcaption>22 mai 1935. Bureau of Reclamation.</figcaption></figure>
+    <h2>Le lac arrive avant la fin</h2>
+    <p>Le remplissage commence le 1<sup>er</sup> février 1935. Le dernier béton est coulé le 29 mai. Cette face du barrage disparaît bientôt sous l’eau.</p>
+  </div></section>
+
+  <section class="etape" data-vue="couper"><div class="volet">
+    <h2>Maintenant, coupez</h2>
+    <p>Déplacez la coupe d’une rive à l’autre. Le profil est relu dans le relief réel à chaque position.</p>
+    <label class="reglage js" hidden><span>Plan de coupe <output id="coupe-v">dans l’axe du barrage</output></span><input type="range" id="coupe" min="-420" max="420" step="5" value="0"></label>
+    <p class="note">Relief et ouvrage : mesures de l’USGS. Les versants cachés sous l’eau et sous le béton n’y figurent pas : ils sont reconstitués.</p>
+  </div></section>
+  <section class="etape" data-vue="mesurer"><div class="volet">
+    <h2>Mince en haut, énorme en bas</h2>
+    <p>13,7 m d’épaisseur sur la crête, 201 m à la base, pour 221 m de haut. L’eau pousse surtout au fond : c’est là qu’il faut du poids.</p>
+    <p>Vu du ciel, le mur est aussi courbé vers le lac. Il reporte ainsi une part de la poussée sur les rochers.</p>
+  </div></section>
+  <section class="etape" data-vue="pousser"><div class="volet">
+    <h2>Changez le niveau, sentez la poussée</h2>
+    <label class="reglage js" hidden><span>Niveau du lac <output id="eau-v"></output></span><input type="range" id="eau" min="200" max="375.5" step="0.5" value="316"></label>
+    <div class="actions js" hidden><button type="button" data-eau="373.6">Juillet 1983</button><button type="button" data-eau="316.1">Octobre 2026</button></div>
+    <p class="mesure js" hidden><b><span id="p-mpa"></span> MPa</b> au niveau de l’ancien lit : le poids de <span id="p-tonnes"></span> tonnes sur chaque mètre carré.</p>
+    <p class="mesure js" hidden><b><span id="p-poussee"></span> tonnes</b> de poussée, en poids, sur chaque mètre de largeur.</p>
+    <p class="note">Calcul pédagogique : pression = 9,81 × profondeur. La poussée grandit comme le carré de la profondeur.</p>
+  </div></section>
+  <section class="etape" data-vue="turbiner"><div class="volet">
+    <figure><img src="reel/2008-alternateurs.webp" loading="lazy" width="700" height="656" alt="La salle des machines du barrage Hoover, avec sa rangée d’alternateurs"><figcaption>La salle des machines en 2008. Photo Ksd5, CC0.</figcaption></figure>
+    <h2>L’eau passe dans la roche</h2>
+    <p>Elle entre par quatre tours, contourne le mur dans des conduites et fait tourner les turbines au pied.</p>
+    <label class="reglage js" hidden><span>Débit <output id="debit-v"></output></span><input type="range" id="debit" min="0" max="1300" step="10" value="600"></label>
+    <p class="mesure js" hidden><b><span id="e-mw"></span> MW</b> <span id="e-calcul"></span></p>
+    <p class="jauge js" hidden aria-hidden="true"><i id="e-jauge"></i></p>
+    <p class="note">Calcul pédagogique, plafonné aux 2 080 MW installés. Le rendement de 0,9 est supposé, le tracé des conduites simplifié.</p>
+  </div></section>
+
+  <section class="etape jeu" data-vue="piloter">
+    <div class="titre"><h2>1983 : prenez les commandes</h2>
+      <p id="consigne">Cette année-là, le lac est monté à 1,9 m de la crête. Les arrivées d’eau sont les vraies, jour par jour. À vous de choisir combien lâcher.</p>
+      <div id="resultat" role="status" hidden><p id="verdict"></p>
+        <table><thead><tr><td></td><th scope="col">Vous</th><th scope="col">En vrai</th></tr></thead><tbody><tr><th scope="row">Niveau le plus haut</th><td id="r-haut"></td><td id="r-haut-vrai"></td></tr><tr><th scope="row">Plus gros lâcher en un jour</th><td id="r-fort"></td><td id="r-fort-vrai"></td></tr><tr><th scope="row">Réserve au 31 décembre</th><td id="r-reste"></td><td id="r-reste-vrai"></td></tr></tbody></table></div>
+    </div>
+    <div class="frise js" hidden>
+      <div class="cadran"><dl><div><dt>Date</dt><dd id="j-date">1er janvier 1983</dd></div><div><dt>Niveau</dt><dd id="j-niveau">–</dd></div><div><dt>Eau qui arrive</dt><dd id="j-entree">–</dd></div><div><dt>Marge sous la crête</dt><dd id="j-marge">–</dd></div></dl>
+        <div class="actions"><button type="button" class="fort" id="commencer">Commencer l’année</button><button type="button" id="pause" hidden>Pause</button><button type="button" id="dix" hidden>+ 10 jours</button></div></div>
+      <label class="reglage"><span>Eau lâchée vers l’aval <output id="lacher-v">600 m³/s</output></span><input type="range" id="lacher" min="0" max="1600" step="20" value="600"></label>
+      <div class="courbe"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" role="img" aria-label="Niveau du lac en 1983 : le vrai et le vôtre"><path id="j-crete"/><path id="j-vrai"/><path id="j-vous"/></svg></div>
+      <p class="annees"><span class="l-crete">Crête</span><span class="l-vrai">Vrai niveau</span><span class="l-vous">Le vôtre</span></p>
+    </div>
+  </section>
+</div>
+
+<div class="suite">
+  <section class="deux">
+    <h2>Les évacuateurs n’ont servi que deux fois</h2>
+    <p>Lors des essais de 1941, puis pendant la crue de 1983. Deux photographes se sont placés presque au même endroit, à 42 ans d’écart. Glissez.</p>
+    <div class="comparer"><img src="reel/1983-07-evacuateur.webp" loading="lazy" width="1040" height="843" alt="27 juillet 1983 : l’eau blanche se déverse dans l’évacuateur de l’Arizona, devant un parking plein"><img class="avant" src="reel/1941-08-evacuateur.webp" loading="lazy" width="1040" height="841" alt="12 août 1941 : le même évacuateur en service, en noir et blanc"><i class="js" hidden></i><input type="range" id="volet" class="js" min="0" max="100" value="50" aria-label="Limite entre la photo de 1941 et celle de 1983" hidden></div>
+    <p class="legendes"><span>12 août 1941</span><span>27 juillet 1983</span></p>
+  </section>
+
+  <section id="applications">
+    <h2>Continuez avec les applications du catalogue</h2>
+    <ol class="applis" id="applis">
+      <li data-id="geodam"><img src="reel/app-geodam.webp" loading="lazy" width="900" height="551" alt="GéoDam : la photo d’un barrage à gauche, une carte du monde à droite"><div class="corps"><h3>GéoDam</h3><p class="accroche">Une photo, des indices et une carte pour retrouver les grands barrages du monde.</p><p class="liens"><a class="bouton" href="https://jul1n.github.io/GeoDam/">Jouer</a><a href="https://github.com/jul1n/GeoDam">Code source</a></p></div></li>
+      <li data-id="7familles"><img src="reel/app-7familles.webp" loading="lazy" width="900" height="563" alt="7 Familles des Barrages : les cartes illustrées en éventail"><div class="corps"><h3>7 Familles des Barrages</h3><p class="accroche">42 cartes illustrées, récits audio, quiz et version imprimable pour apprendre en jouant.</p><p class="liens"><a class="bouton" href="https://jul1n.github.io/7familles/">Voir les cartes</a><a href="https://github.com/jul1n/7familles">Code source</a></p></div></li>
+      <li data-id="concours-photo-cfbr"><div class="corps"><h3>Concours Photo CFBR</h3><p class="accroche">Plateforme légère de dépôt et galerie pour concours photo, en PHP et SQLite.</p><p class="liens"><a class="bouton" href="https://houss.in/Cfbr/">Ouvrir le concours</a><a href="https://github.com/jul1n/concours-photo-cfbr">Code source</a></p></div></li>
+      <li data-id="atelier-hydraulique-cfbr"><div class="corps"><h3>Atelier Hydraulique · Kit Remix</h3><p class="accroche">Modèle open-source pour créer un quiz ou une carte des ouvrages hydrauliques de votre vallée.</p><p class="note">Ce n’est pas une application à part : le lien ouvre GéoDam, à reprendre pour votre vallée.</p><p class="liens"><a class="bouton" href="https://jul1n.github.io/GeoDam/">Ouvrir GéoDam</a><a href="https://github.com/jul1n/GeoDam">Code source</a></p></div></li>
+    </ol>
+  </section>
+
+  <section class="reseau">
+    <h2>Un catalogue qui se relie aux autres</h2>
+    <p>Il tient dans un fichier public, au protocole <code>cosmics-store/1.0</code>. Un autre catalogue peut le lire directement, sans serveur commun. Il déclare déjà un voisin, <a href="https://jul1n.github.io/cosmics-store/">Cosmics Store</a>.</p>
+    <p class="adresse"><code id="adresse">https://jul1n.github.io/barrages-store/data/store.json</code><button type="button" id="copier" class="js" hidden>Copier l’adresse</button></p>
+    <p><a class="bouton fort" href="../">Ouvrir le catalogue</a></p>
+  </section>
+
+  <section class="sources">
+    <h2>D’où vient ce que vous avez vu</h2>
+    <ul>
+      <li><strong>Niveaux, volumes et débits du lac Mead</strong> : U.S. Bureau of Reclamation, base RISE, séries <a href="https://data.usbr.gov/catalog/item/6123">6123</a>, 6124 et 6122. Relevés quotidiens provisoires, réduits ici à une valeur par mois, sauf pour 1983. En 1983, l’eau qui arrive est déduite du volume et du débit sorti.</li>
+      <li><strong>Relief</strong> : U.S. Geological Survey, <a href="https://www.usgs.gov/3d-elevation-program">3D Elevation Program</a>. <strong>Photographie aérienne</strong> : USGS et USDA, <a href="https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip">programme NAIP</a>. Domaine public. Deux prises de vue ont été raccordées.</li>
+      <li><strong>Dimensions et histoire du chantier</strong> : article <a href="https://en.wikipedia.org/wiki/Hoover_Dam">Hoover Dam</a> de Wikipédia, d’après le Bureau of Reclamation. Les tours et l’intérieur du mur sont simplifiés, et le rythme du chantier est lissé.</li>
+      <li><strong>Photographies</strong> : <a href="https://commons.wikimedia.org/wiki/File:Excavation_operations_in_deeper_middle_channel_of_foundation_excavation_-_NARA_-_293838.jpg">fouille, 1933</a> (Archives nationales américaines) ; <a href="https://commons.wikimedia.org/wiki/File:Damforms.jpg">colonnes, 1934</a>, <a href="https://commons.wikimedia.org/wiki/File:Damupstream.jpg">face amont, 1935</a>, <a href="https://commons.wikimedia.org/wiki/File:Arizonaspillway.jpg">évacuateur, 1941</a> et <a href="https://commons.wikimedia.org/wiki/File:Hoover_Dam_and_Arizona_Spillway,_1983.jpg">1983</a> (Bureau of Reclamation) : domaine public. <a href="https://commons.wikimedia.org/wiki/File:Hoover_Dam_turbines.JPG">Salle des machines</a>, Ksd5, CC0. <a href="https://commons.wikimedia.org/wiki/File:Hoover_Dam_intake_towers_and_the_Mike_O%27Callaghan%E2%80%93Pat_Tillman_Memorial_Bridge,_Arizona%E2%80%93Nevada.jpg">Tours, avril 2026</a>, Christian David, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>. Images recadrées et compressées.</li>
+    </ul>
+    <p>Cette page sert à comprendre, pas à étudier ni à exploiter un ouvrage. Elle n’est liée ni au Bureau of Reclamation ni à l’USGS. <a href="CREDITS.md">Tous les crédits</a>.</p>
+  </section>
+</div>
+</main>
+<footer><a href="../">Store Barrages &amp; Hydraulique</a><a href="https://github.com/jul1n/barrages-store">Code source, licence MIT</a><a href="vendor/three-LICENSE.txt">Three.js, licence MIT</a></footer>
+</body>
+</html>
